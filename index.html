@@ -1,0 +1,3766 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BEAUTY STUDIO SHOP — Профессиональная косметика и уход</title>
+
+  <!-- Google Fonts: Cormorant Garamond (заголовки), Plus Jakarta Sans (кириллица/латиница), Heebo (иврит) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Heebo:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. ДИЗАЙН-ТОКЕНЫ: ТЁПЛЫЙ КРЕМ, БЕЖ, ЭСПРЕССО И ЗОЛОТИСТЫЙ ТАУП
+       ========================================================================== */
+    :root {
+      --bg-page: #FAF7F2;
+      --bg-surface: #F2ECE2;
+      --bg-card: #FFFFFF;
+      --border-card: #E8DFD3;
+      --border-strong: #D6C7B5;
+
+      --ink-primary: #2C221E;      /* Глубокий эспрессо */
+      --ink-secondary: #6E5F56;    /* Тёплый серо-коричневый */
+      --ink-muted: #9A8B80;
+
+      --accent: #A98768;           /* Тёплый тауп / золото */
+      --accent-hover: #8E6E51;
+      --accent-soft: #F5EEE5;
+
+      --shadow-sm: 0 4px 18px rgba(44, 34, 30, 0.045);
+      --shadow-md: 0 12px 32px rgba(44, 34, 30, 0.08);
+      --shadow-lg: 0 24px 60px rgba(28, 20, 16, 0.24);
+
+      --radius-card: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --radius-pill: 999px;
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-hebrew: 'Heebo', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --ease-fast: 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+      --ease-smooth: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ==========================================================================
+       2. БАЗОВЫЙ СБРОС, ТИПОГРАФИКА И RTL-АДАПТАЦИЯ
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: opacity var(--ease-fast);
+    }
+
+    html[lang="he"] body {
+      font-family: var(--font-hebrew);
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ==========================================================================
+       3. ЛИПКАЯ ШАПКА (HEADER)
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-card);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 76px;
+      padding: 10px 0;
+    }
+
+    /* Логотип (всегда LTR, чтобы латинское название не меняло порядок слов) */
+    .brand-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      flex-shrink: 0;
+      padding: 2px 0;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+      line-height: 1;
+      transition: color var(--ease-fast);
+    }
+
+    .brand-subtitle {
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-top: 4px;
+      line-height: 1;
+    }
+
+    .brand-btn:hover .brand-title {
+      color: var(--accent-hover);
+    }
+
+    /* Панель действий в шапке */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Переключатель языков RU | עב | EN */
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      direction: ltr; /* Сохраняем стабильный порядок кнопок при переключении */
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      min-width: 34px;
+      height: 30px;
+      padding: 0 9px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--ease-fast), color var(--ease-fast), box-shadow var(--ease-fast);
+    }
+
+    .lang-btn:hover {
+      color: var(--ink-primary);
+    }
+
+    .lang-btn.is-active {
+      background: var(--ink-primary);
+      color: #FAF7F2;
+      box-shadow: 0 2px 8px rgba(44, 34, 30, 0.18);
+    }
+
+    .lang-btn[data-lang="he"] {
+      font-family: var(--font-hebrew);
+      font-size: 12.5px;
+    }
+
+    /* Поиск (десктоп) */
+    .header-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-search-input {
+      width: 210px;
+      height: 38px;
+      padding-inline-start: 36px;
+      padding-inline-end: 34px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-card);
+      background: var(--bg-card);
+      font-size: 13px;
+      color: var(--ink-primary);
+      transition: border-color var(--ease-fast), width var(--ease-smooth), box-shadow var(--ease-fast);
+    }
+
+    .header-search-input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .header-search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(169, 135, 104, 0.14);
+      width: 255px;
+    }
+
+    .search-icon-start {
+      position: absolute;
+      inset-inline-start: 13px;
+      width: 15px;
+      height: 15px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      inset-inline-end: 8px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-secondary);
+      transition: background-color var(--ease-fast);
+    }
+
+    .search-clear-btn.is-visible {
+      display: flex;
+    }
+
+    .search-clear-btn:hover {
+      background: var(--bg-surface);
+    }
+
+    /* Кнопки-иконки */
+    .icon-action-btn {
+      height: 38px;
+      min-width: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-card);
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all var(--ease-fast);
+    }
+
+    .icon-action-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+    }
+
+    .icon-action-btn.is-active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+    }
+
+    .mobile-search-toggle {
+      display: none;
+    }
+
+    /* Кнопка корзины */
+    .cart-header-btn {
+      height: 38px;
+      padding: 0 15px;
+      border-radius: var(--radius-md);
+      background: var(--ink-primary);
+      color: #FAF7F2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background-color var(--ease-fast), transform var(--ease-fast);
+    }
+
+    .cart-header-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .cart-header-btn:active {
+      transform: scale(0.98);
+    }
+
+    .badge-pill {
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .badge-pill.is-hidden {
+      display: none;
+    }
+
+    /* Мобильная строка поиска */
+    .mobile-search-bar {
+      display: none;
+      padding: 0 0 12px;
+    }
+
+    .mobile-search-bar.is-open {
+      display: block;
+    }
+
+    .mobile-search-inner {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .mobile-search-inner input {
+      width: 100%;
+      height: 42px;
+      padding-inline-start: 38px;
+      padding-inline-end: 38px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-card);
+      background: var(--bg-card);
+      font-size: 14px;
+    }
+
+    .mobile-search-inner input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* ==========================================================================
+       4. КОМПАКТНАЯ HERO-ПОЛОСА (МИНИМАЛИЗМ)
+       ========================================================================== */
+    .hero-strip {
+      background: linear-gradient(135deg, var(--bg-surface) 0%, #F7F1E7 100%);
+      border-bottom: 1px solid var(--border-card);
+      padding: 22px 0;
+    }
+
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hero-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-hover);
+    }
+
+    html[lang="he"] .hero-kicker {
+      letter-spacing: 0.04em;
+    }
+
+    .hero-headline {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--ink-primary);
+    }
+
+    html[lang="he"] .hero-headline {
+      font-family: var(--font-hebrew);
+      font-size: 25px;
+      font-weight: 700;
+    }
+
+    .hero-badges {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-pill svg {
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       5. ОСНОВНОЙ КОНТЕНТ, КАТЕГОРИИ И СОРТИРОВКА
+       ========================================================================== */
+    .main-content {
+      flex: 1;
+      padding: 28px 0 72px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding: 12px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-sm);
+      flex-wrap: wrap;
+    }
+
+    .category-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-pill {
+      padding: 8px 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-card);
+      background: var(--bg-page);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all var(--ease-fast);
+    }
+
+    .cat-pill:hover {
+      border-color: var(--accent);
+      color: var(--ink-primary);
+      background: var(--accent-soft);
+    }
+
+    .cat-pill.is-active {
+      background: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: #FAF7F2;
+    }
+
+    .cat-pill-count {
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.72;
+    }
+
+    .toolbar-end {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-inline-start: auto;
+    }
+
+    .sort-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .sort-select {
+      height: 38px;
+      padding-inline-start: 14px;
+      padding-inline-end: 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-card);
+      background-color: var(--bg-page);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236E5F56' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 11px center;
+      -webkit-appearance: none;
+      appearance: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      cursor: pointer;
+      transition: border-color var(--ease-fast);
+    }
+
+    html[dir="rtl"] .sort-select {
+      background-position: left 11px center;
+    }
+
+    .sort-select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* Полоса активного фильтра */
+    .active-filter-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      font-size: 13.5px;
+      color: var(--ink-primary);
+      flex-wrap: wrap;
+    }
+
+    .active-filter-bar.is-visible {
+      display: flex;
+    }
+
+    .reset-filter-btn {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      transition: all var(--ease-fast);
+    }
+
+    .reset-filter-btn:hover {
+      background: var(--ink-primary);
+      color: #FAF7F2;
+      border-color: var(--ink-primary);
+    }
+
+    /* ==========================================================================
+       6. СЕТКА ТОВАРОВ И КАРТОЧКА
+       ========================================================================== */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 64px 24px;
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border-card);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .empty-state-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .empty-state h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 600;
+    }
+
+    html[lang="he"] .empty-state h3 {
+      font-family: var(--font-hebrew);
+      font-size: 22px;
+    }
+
+    .empty-state p {
+      margin: 0 0 22px;
+      color: var(--ink-secondary);
+      font-size: 14px;
+    }
+
+    /* Карточка товара */
+    .product-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border-card);
+      box-shadow: var(--shadow-sm);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--ease-smooth), box-shadow var(--ease-smooth), border-color var(--ease-smooth);
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    /* Контейнер студийного фото 16:10 */
+    .card-gallery-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 13px;
+      overflow: hidden;
+      background-color: var(--bg-surface);
+      cursor: zoom-in;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+    }
+
+    .card-main-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .product-card:hover .card-main-img {
+      transform: scale(1.025);
+    }
+
+    /* Элегантная студийная заглушка при отсутствии локального файла images/... */
+    .img-fallback {
+      width: 100%;
+      height: 100%;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: radial-gradient(circle at 30% 20%, #FAF7F2 0%, #EDE4D7 100%);
+      color: var(--ink-primary);
+      gap: 6px;
+    }
+
+    .img-fallback-monogram {
+      font-family: var(--font-serif);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      direction: ltr;
+    }
+
+    .img-fallback-title {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.3;
+      max-width: 92%;
+      color: var(--ink-primary);
+    }
+
+    .img-fallback-path {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      color: var(--ink-secondary);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border-card);
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      word-break: break-all;
+      max-width: 96%;
+      direction: ltr;
+    }
+
+    /* Кнопка избранного */
+    .fav-btn {
+      position: absolute;
+      top: 10px;
+      inset-inline-end: 10px;
+      z-index: 4;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(44, 34, 30, 0.1);
+      transition: transform var(--ease-fast), color var(--ease-fast), background-color var(--ease-fast);
+    }
+
+    .fav-btn:hover {
+      transform: scale(1.07);
+      color: var(--accent-hover);
+      background: #FFFFFF;
+    }
+
+    .fav-btn.is-fav {
+      color: #B64B4B;
+    }
+
+    .fav-btn.is-fav svg {
+      fill: #B64B4B;
+    }
+
+    /* Стрелки галереи с зеркалированием для RTL */
+    .gallery-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(44, 34, 30, 0.14);
+      transition: background-color var(--ease-fast), transform var(--ease-fast);
+    }
+
+    .gallery-arrow:hover {
+      background: #FFFFFF;
+      transform: translateY(-50%) scale(1.07);
+    }
+
+    .gallery-arrow-prev { inset-inline-start: 10px; }
+    .gallery-arrow-next { inset-inline-end: 10px; }
+
+    html[dir="rtl"] .gallery-arrow svg {
+      transform: scaleX(-1);
+    }
+
+    /* Счётчик слайдов */
+    .slide-counter {
+      position: absolute;
+      inset-inline-end: 10px;
+      bottom: 9px;
+      z-index: 4;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(44, 34, 30, 0.72);
+      backdrop-filter: blur(6px);
+      color: #FAF7F2;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      pointer-events: none;
+      direction: ltr;
+    }
+
+    /* Точки-индикаторы слайдов */
+    .gallery-dots {
+      position: absolute;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%);
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(44, 34, 30, 0.45);
+      backdrop-filter: blur(4px);
+    }
+
+    .gallery-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(250, 247, 242, 0.52);
+      transition: width var(--ease-fast), background-color var(--ease-fast);
+    }
+
+    .gallery-dot.is-active {
+      width: 16px;
+      border-radius: 99px;
+      background: #FAF7F2;
+    }
+
+    /* Контентная часть карточки */
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 14px 2px 2px;
+    }
+
+    .card-title {
+      margin: 0 0 5px;
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--ink-primary);
+    }
+
+    .card-subtitle {
+      margin: 0 0 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+    }
+
+    /* Селекторы оттенков, цветов и размеров */
+    .selector-group {
+      margin-bottom: 11px;
+    }
+
+    .selector-label {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-bottom: 6px;
+    }
+
+    .selector-label strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .option-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .option-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-card);
+      background: var(--bg-page);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-primary);
+      transition: all var(--ease-fast);
+    }
+
+    .option-pill:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .option-pill.is-selected {
+      border-color: var(--ink-primary);
+      background: var(--ink-primary);
+      color: #FAF7F2;
+      font-weight: 600;
+    }
+
+    .size-pill {
+      min-width: 38px;
+      justify-content: center;
+      padding: 5px 11px;
+      direction: ltr;
+    }
+
+    .swatch-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(44, 34, 30, 0.24);
+      flex-shrink: 0;
+    }
+
+    .option-pill.is-selected .swatch-dot {
+      border-color: rgba(250, 247, 242, 0.72);
+    }
+
+    /* Нижняя строка карточки: цена и кнопка */
+    .card-footer {
+      margin-top: auto;
+      padding-top: 13px;
+      border-top: 1px solid var(--border-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-price {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .card-price-request {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-hover);
+      line-height: 1.25;
+    }
+
+    .btn-primary {
+      height: 40px;
+      padding: 0 15px;
+      border-radius: var(--radius-md);
+      background: var(--ink-primary);
+      color: #FAF7F2;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: background-color var(--ease-fast), transform var(--ease-fast);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-outline-wa {
+      height: 40px;
+      padding: 0 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all var(--ease-fast);
+    }
+
+    .btn-outline-wa:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* Инлайн-степпер − qty + */
+    .qty-stepper {
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+      border: 1.5px solid var(--ink-primary);
+      overflow: hidden;
+      direction: ltr;
+    }
+
+    .qty-step-btn {
+      width: 34px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      transition: background-color var(--ease-fast), color var(--ease-fast);
+    }
+
+    .qty-step-btn:hover {
+      background: var(--ink-primary);
+      color: #FAF7F2;
+    }
+
+    .qty-step-val {
+      min-width: 28px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    /* ==========================================================================
+       7. LIGHTBOX (ПОЛНОЭКРАННЫЙ ПРОСМОТР ФОТО)
+       ========================================================================== */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(28, 21, 18, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox-overlay.is-open {
+      display: flex;
+      animation: fadeIn 0.2s ease forwards;
+    }
+
+    .lightbox-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 840px;
+      max-height: 94vh;
+      background: var(--bg-card);
+      border-radius: 22px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: popIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .lightbox-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .lightbox-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--ink-primary);
+    }
+
+    html[lang="he"] .lightbox-title {
+      font-family: var(--font-hebrew);
+      font-size: 20px;
+    }
+
+    .lightbox-caption {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .close-circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-page);
+      border: 1px solid var(--border-card);
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all var(--ease-fast);
+    }
+
+    .close-circle-btn:hover {
+      background: var(--ink-primary);
+      color: #FAF7F2;
+      border-color: var(--ink-primary);
+    }
+
+    .lightbox-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      max-height: 64vh;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--bg-surface);
+      touch-action: pan-y;
+    }
+
+    .lightbox-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .lightbox-thumbs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0;
+      scrollbar-width: none;
+    }
+
+    .lightbox-thumbs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .thumb-btn {
+      flex: 0 0 74px;
+      width: 74px;
+      aspect-ratio: 16 / 10;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      background: var(--bg-surface);
+      opacity: 0.7;
+      transition: all var(--ease-fast);
+    }
+
+    .thumb-btn:hover { opacity: 1; }
+
+    .thumb-btn.is-active {
+      border-color: var(--ink-primary);
+      opacity: 1;
+    }
+
+    .thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .thumb-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-hover);
+      background: var(--accent-soft);
+    }
+
+    /* ==========================================================================
+       8. ВЫДВИЖНАЯ КОРЗИНА (Справа в LTR, Слева в RTL)
+       ========================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(44, 34, 30, 0.48);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: flex-end; /* В LTR — правый край, в RTL — автоматически левый край */
+    }
+
+    .drawer-backdrop.is-open {
+      display: flex;
+      animation: fadeIn 0.2s ease forwards;
+    }
+
+    .cart-drawer {
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
+      background: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -14px 0 44px rgba(44, 34, 30, 0.18);
+      animation: slideInFromEndLTR 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    html[dir="rtl"] .cart-drawer {
+      box-shadow: 14px 0 44px rgba(44, 34, 30, 0.18);
+      animation: slideInFromEndRTL 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .drawer-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    html[lang="he"] .drawer-title {
+      font-family: var(--font-hebrew);
+      font-size: 22px;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-empty {
+      margin: auto 0;
+      text-align: center;
+      padding: 36px 12px;
+      color: var(--ink-secondary);
+    }
+
+    .cart-empty-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    .cart-empty h4 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 23px;
+      color: var(--ink-primary);
+    }
+
+    html[lang="he"] .cart-empty h4 {
+      font-family: var(--font-hebrew);
+      font-size: 20px;
+    }
+
+    .cart-empty p {
+      margin: 0;
+      font-size: 13.5px;
+    }
+
+    /* Элемент корзины */
+    .cart-item {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--bg-page);
+      border: 1px solid var(--border-card);
+    }
+
+    .cart-item-thumb {
+      width: 78px;
+      aspect-ratio: 16 / 10;
+      border-radius: 9px;
+      overflow: hidden;
+      background: var(--bg-surface);
+      align-self: start;
+    }
+
+    .cart-item-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cart-item-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .cart-item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cart-item-name {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--ink-primary);
+    }
+
+    .cart-remove-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all var(--ease-fast);
+    }
+
+    .cart-remove-btn:hover {
+      background: #F4E1DE;
+      color: #9E3B3B;
+    }
+
+    .cart-item-meta {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent-hover);
+    }
+
+    .cart-item-bottom {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cart-qty-mini {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      height: 30px;
+      overflow: hidden;
+      direction: ltr;
+    }
+
+    .cart-qty-mini button {
+      width: 28px;
+      height: 100%;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cart-qty-mini button:hover {
+      background: var(--accent-soft);
+    }
+
+    .cart-qty-mini span {
+      min-width: 24px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .cart-item-price {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* Форма заказа */
+    .checkout-section {
+      margin-top: 8px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-card);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .checkout-heading {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .delivery-note-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ink-primary);
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-card);
+      background: var(--bg-page);
+      font-size: 13.5px;
+      color: var(--ink-primary);
+      transition: border-color var(--ease-fast), background-color var(--ease-fast);
+    }
+
+    .form-field textarea {
+      resize: vertical;
+      min-height: 66px;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--bg-card);
+    }
+
+    /* Нижняя панель корзины */
+    .drawer-footer {
+      padding: 16px 20px 20px;
+      border-top: 1px solid var(--border-card);
+      background: var(--bg-card);
+    }
+
+    .subtotal-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .subtotal-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .subtotal-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .whatsapp-submit-btn {
+      width: 100%;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--ink-primary);
+      color: #FAF7F2;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: background-color var(--ease-fast), transform var(--ease-fast);
+    }
+
+    .whatsapp-submit-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .whatsapp-submit-btn:active {
+      transform: scale(0.985);
+    }
+
+    .clear-cart-link {
+      display: block;
+      width: 100%;
+      text-align: center;
+      margin-top: 9px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      padding: 4px;
+    }
+
+    .clear-cart-link:hover {
+      color: var(--ink-primary);
+    }
+
+    /* ==========================================================================
+       9. ТОСТЫ, ПОДВАЛ И АНИМАЦИИ
+       ========================================================================== */
+    .toast-stack {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+      width: calc(100% - 32px);
+      max-width: 390px;
+    }
+
+    .toast-item {
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--ink-primary);
+      color: #FAF7F2;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(44, 34, 30, 0.28);
+      animation: toastUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      text-align: center;
+    }
+
+    .site-footer {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-card);
+      padding: 26px 0;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+      direction: ltr;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes slideInFromEndLTR {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+
+    @keyframes slideInFromEndRTL {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(0); }
+    }
+
+    @keyframes toastUp {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ==========================================================================
+       10. АДАПТИВНОСТЬ (ПЛАНШЕТ И МОБИЛЬНЫЙ)
+       ========================================================================== */
+    @media (max-width: 980px) {
+      .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .header-search-input {
+        width: 175px;
+      }
+      .header-search-input:focus {
+        width: 210px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .header-search-wrap { display: none; }
+      .mobile-search-toggle { display: inline-flex; }
+      .fav-btn-label, .cart-btn-label { display: none; }
+      .icon-action-btn { padding: 0 10px; }
+      .cart-header-btn { padding: 0 11px; }
+      .toolbar { padding: 12px; }
+      .toolbar-end { width: 100%; justify-content: space-between; margin-inline-start: 0; }
+      .sort-select { flex: 1; }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 0 14px; }
+      .header-inner { gap: 8px; min-height: 68px; }
+      .brand-title { font-size: 18px; letter-spacing: 0.09em; }
+      .brand-subtitle { font-size: 8.5px; letter-spacing: 0.35em; }
+      .header-actions { gap: 6px; }
+      .lang-btn { min-width: 30px; height: 28px; padding: 0 7px; font-size: 11px; }
+      .hero-strip { padding: 16px 0; }
+      .hero-headline { font-size: 25px; }
+      html[lang="he"] .hero-headline { font-size: 21px; }
+      .hero-pill { font-size: 12px; padding: 6px 12px; }
+      .catalog-grid { grid-template-columns: 1fr; gap: 16px; }
+      .main-content { padding: 20px 0 52px; }
+      .lightbox-overlay { padding: 12px; }
+      .lightbox-dialog { padding: 14px; }
+    }
+
+    @media (max-width: 420px) {
+      .header-inner {
+        flex-wrap: wrap;
+        padding: 10px 0;
+      }
+      .header-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== ЛИПКАЯ ШАПКА ==================== -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <button id="brandResetBtn" type="button" class="brand-btn" aria-label="BEAUTY STUDIO SHOP">
+          <span class="brand-title">BEAUTY STUDIO</span>
+          <span class="brand-subtitle">SHOP</span>
+        </button>
+
+        <div class="header-actions">
+          <!-- Переключатель языков RU | עב | EN -->
+          <div id="langSwitcher" class="lang-switcher" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn" data-lang="ru" aria-pressed="true">RU</button>
+            <button type="button" class="lang-btn" data-lang="he" aria-pressed="false">עב</button>
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+
+          <!-- Поиск (десктоп) -->
+          <div class="header-search-wrap">
+            <svg class="search-icon-start" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="desktopSearchInput" type="search" class="header-search-input" autocomplete="off" />
+            <button id="desktopSearchClear" type="button" class="search-clear-btn" aria-label="Clear search">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Кнопка поиска на мобильном -->
+          <button id="mobileSearchToggle" type="button" class="icon-action-btn mobile-search-toggle" aria-expanded="false">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+
+          <!-- Избранное -->
+          <button id="favFilterBtn" type="button" class="icon-action-btn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            <span id="favBtnLabel" class="fav-btn-label"></span>
+            <span id="favCountBadge" class="badge-pill is-hidden">0</span>
+          </button>
+
+          <!-- Корзина -->
+          <button id="openCartBtn" type="button" class="cart-header-btn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span id="cartBtnLabel" class="cart-btn-label"></span>
+            <span id="cartCountBadge" class="badge-pill is-hidden">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Раскрывающийся поиск для мобильного -->
+      <div id="mobileSearchBar" class="mobile-search-bar">
+        <div class="mobile-search-inner">
+          <svg class="search-icon-start" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="mobileSearchInput" type="search" autocomplete="off" />
+          <button id="mobileSearchClear" type="button" class="search-clear-btn" aria-label="Clear search">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== МИНИМАЛИСТИЧНАЯ HERO-ПОЛОСА ==================== -->
+  <section class="hero-strip">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <span id="heroKicker" class="hero-kicker"></span>
+          <h1 id="heroHeadline" class="hero-headline"></h1>
+        </div>
+        <div class="hero-badges">
+          <div class="hero-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span id="heroDeliveryBadge"></span>
+          </div>
+          <div class="hero-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span id="heroOriginalBadge"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ОСНОВНАЯ ВИТРИНА ==================== -->
+  <main class="main-content">
+    <div class="container">
+      <section class="toolbar" aria-label="Filters and sorting">
+        <div id="categoryPills" class="category-pills"></div>
+        <div class="toolbar-end">
+          <label id="sortLabel" for="sortSelect" class="sort-label"></label>
+          <select id="sortSelect" class="sort-select"></select>
+        </div>
+      </section>
+
+      <div id="activeFilterBar" class="active-filter-bar" role="status">
+        <span id="activeFilterText"></span>
+        <button id="resetFilterBtn" type="button" class="reset-filter-btn"></button>
+      </div>
+
+      <section id="catalogGrid" class="catalog-grid" aria-live="polite"></section>
+    </div>
+  </main>
+
+  <!-- ==================== ПОДВАЛ ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-brand">BEAUTY STUDIO SHOP</span>
+        <span id="footerNote"></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== LIGHTBOX ПРОСМОТРА ФОТО ==================== -->
+  <div id="lightboxOverlay" class="lightbox-overlay" role="dialog" aria-modal="true">
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <div>
+          <h2 id="lightboxTitle" class="lightbox-title"></h2>
+          <p id="lightboxCaption" class="lightbox-caption"></p>
+        </div>
+        <button id="lightboxCloseBtn" type="button" class="close-circle-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div id="lightboxStage" class="lightbox-stage"></div>
+      <div id="lightboxThumbs" class="lightbox-thumbs"></div>
+    </div>
+  </div>
+
+  <!-- ==================== ВЫДВИЖНАЯ КОРЗИНА ==================== -->
+  <div id="cartBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true">
+    <aside class="cart-drawer">
+      <div class="drawer-header">
+        <h2 class="drawer-title">
+          <span id="drawerTitleText"></span>
+          <span id="drawerCountBadge" class="badge-pill is-hidden">0</span>
+        </h2>
+        <button id="closeCartBtn" type="button" class="close-circle-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div id="cartDrawerBody" class="drawer-body"></div>
+      <div id="cartDrawerFooter" class="drawer-footer"></div>
+    </aside>
+  </div>
+
+  <!-- ==================== УВЕДОМЛЕНИЯ ==================== -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- ==================== КОНФИГУРАЦИЯ, КАТАЛОГ И ЛОГИКА ==================== -->
+  <script>
+    /* ==========================================================================
+       1. НАСТРОЙКИ МАГАЗИНА (ЕДИНСТВЕННОЕ МЕСТО ДЛЯ УПРАВЛЕНИЯ КОНТАКТАМИ)
+       ========================================================================== */
+    const STORE_CONFIG = {
+      brandName: 'BEAUTY STUDIO SHOP',
+      currency: '₪',
+      defaultLang: 'ru', // 'ru' | 'he' | 'en'
+      whatsappPhone: '972523116211' // Номер +972523116211 для заказов в WhatsApp
+    };
+
+    /* ==========================================================================
+       2. СЛОВАРЬ ИНТЕРФЕЙСА (РУССКИЙ / ИВРИТ / АНГЛИЙСКИЙ)
+       ========================================================================== */
+    const UI_TEXT = {
+      ru: {
+        pageTitle: 'BEAUTY STUDIO SHOP — Профессиональная косметика и уход',
+        searchPlaceholder: 'Поиск товаров...',
+        searchMobilePlaceholder: 'Поиск по названию или бренду...',
+        favorites: 'Избранное',
+        cart: 'Корзина',
+        heroKicker: 'Профессиональный уход в наличии',
+        heroHeadline: 'Косметика для бровей, ресниц и безупречного образа',
+        heroDelivery: 'Самовывоз и доставка по договорённости · WhatsApp',
+        heroOriginal: '100% оригинальная продукция',
+        sortLabel: 'Сортировка:',
+        sortDefault: 'По умолчанию',
+        sortPriceAsc: 'Сначала дешевле',
+        sortPriceDesc: 'Сначала дороже',
+        filterActivePrefix: 'Активный фильтр:',
+        filterSearch: 'поиск',
+        filterFound: 'найдено',
+        resetFilters: 'Показать все товары',
+        emptyFavTitle: 'В избранном пока пусто',
+        emptyFavDesc: 'Нажмите на сердечко на карточке товара, чтобы сохранить его здесь.',
+        emptySearchTitle: 'Товары не найдены',
+        emptySearchDesc: 'Попробуйте изменить запрос или выбрать другую категорию.',
+        shadeLabel: 'Оттенок',
+        colorLabel: 'Цвет',
+        sizeLabel: 'Размер',
+        addToCart: 'В корзину',
+        priceOnRequest: 'Цена по запросу',
+        inquireWhatsApp: 'Уточнить в WhatsApp',
+        zoomTitle: 'Нажмите, чтобы увеличить фото',
+        slideOf: 'из',
+        cartEmptyTitle: 'Корзина пуста',
+        cartEmptyDesc: 'Выберите нужные товары в каталоге, чтобы оформить заказ.',
+        deliveryNote: 'После отправки заказа в WhatsApp мы подтвердим наличие и согласуем самовывоз или доставку.',
+        orderDetailsTitle: 'Данные для заказа (необязательно)',
+        nameLabel: 'Ваше имя',
+        namePlaceholder: 'Например, Анна',
+        commentLabel: 'Комментарий / доставка',
+        commentPlaceholder: 'Самовывоз, город или удобное время...',
+        totalLabel: 'Итого',
+        checkoutWhatsApp: 'Оформить заказ в WhatsApp',
+        clearCart: 'Очистить корзину',
+        footerNote: 'Оригинальная продукция · Цены в шекелях (₪) · Заказ в WhatsApp +972 52-311-6211',
+        toastAdded: 'Добавлено в корзину',
+        toastFavAdded: 'Добавлено в избранное',
+        toastFavRemoved: 'Убрано из избранного',
+        toastCartCleared: 'Корзина очищена',
+        toastOpeningWa: 'Открываем WhatsApp с вашим заказом...',
+        waOrderHeader: 'Здравствуйте! Новый заказ из BEAUTY STUDIO SHOP:',
+        waQtyUnit: 'шт.',
+        waTotal: 'Итого',
+        waName: 'Имя',
+        waComment: 'Комментарий / доставка',
+        waInquiryPrefix: 'Здравствуйте! Подскажите, пожалуйста, цену и наличие товара:',
+        ariaFavAdd: 'В избранное',
+        ariaFavRemove: 'Убрать из избранного',
+        ariaPrev: 'Предыдущее фото',
+        ariaNext: 'Следующее фото',
+        ariaClose: 'Закрыть',
+        ariaRemove: 'Удалить из корзины',
+        ariaDec: 'Уменьшить количество',
+        ariaInc: 'Увеличить количество'
+      },
+      he: {
+        pageTitle: 'BEAUTY STUDIO SHOP — קוסמטיקה מקצועית וטיפוח',
+        searchPlaceholder: 'חיפוש מוצרים...',
+        searchMobilePlaceholder: 'חיפוש לפי שם או מותג...',
+        favorites: 'מועדפים',
+        cart: 'עגלה',
+        heroKicker: 'מוצרי סטודיו מקצועיים במלאי',
+        heroHeadline: 'קוסמטיקה מקצועית לגבות, ריסים וטיפוח מושלם',
+        heroDelivery: 'איסוף עצמי או משלוח בתיאום אישי · WhatsApp',
+        heroOriginal: '100% מוצרים מקוריים',
+        sortLabel: 'מיון:',
+        sortDefault: 'ברירת מחדל',
+        sortPriceAsc: 'מהזול ליקר',
+        sortPriceDesc: 'מהיקר לזול',
+        filterActivePrefix: 'סינון פעיל:',
+        filterSearch: 'חיפוש',
+        filterFound: 'נמצאו',
+        resetFilters: 'הצג את כל המוצרים',
+        emptyFavTitle: 'רשימת המועדפים ריקה',
+        emptyFavDesc: 'לחצו על הלב בכרטיס המוצר כדי לשמור פריטים שאהבתם.',
+        emptySearchTitle: 'לא נמצאו מוצרים',
+        emptySearchDesc: 'נסו לשנות את מילות החיפוש או לבחור קטגוריה אחרת.',
+        shadeLabel: 'גוון',
+        colorLabel: 'צבע',
+        sizeLabel: 'מידה',
+        addToCart: 'הוסף לעגלה',
+        priceOnRequest: 'מחיר לפי פנייה',
+        inquireWhatsApp: 'בירור ב-WhatsApp',
+        zoomTitle: 'לחצו להגדלת התמונה',
+        slideOf: 'מתוך',
+        cartEmptyTitle: 'העגלה ריקה',
+        cartEmptyDesc: 'בחרו מוצרים מהקטלוג כדי להמשיך להזמנה.',
+        deliveryNote: 'לאחר שליחת ההזמנה ב-WhatsApp נאשר מלאי ונתאם איסוף עצמי או משלוח.',
+        orderDetailsTitle: 'פרטים להזמנה (אופציונלי)',
+        nameLabel: 'שם מלא',
+        namePlaceholder: 'לדוגמה: נועה',
+        commentLabel: 'הערה / משלוח',
+        commentPlaceholder: 'איסוף עצמי, עיר או שעה נוחה...',
+        totalLabel: 'סה״כ',
+        checkoutWhatsApp: 'הזמנה ב-WhatsApp',
+        clearCart: 'רוקן עגלה',
+        footerNote: 'מוצרים מקוריים · מחירים בשקלים (₪) · הזמנה ב-WhatsApp +972 52-311-6211',
+        toastAdded: 'נוסף לעגלה',
+        toastFavAdded: 'נוסף למועדפים',
+        toastFavRemoved: 'הוסר מהמועדפים',
+        toastCartCleared: 'העגלה רוקנה',
+        toastOpeningWa: 'פותח WhatsApp עם ההזמנה שלך...',
+        waOrderHeader: 'שלום! הזמנה חדשה מ-BEAUTY STUDIO SHOP:',
+        waQtyUnit: 'יח׳',
+        waTotal: 'סה״כ לתשלום',
+        waName: 'שם',
+        waComment: 'הערה / משלוח',
+        waInquiryPrefix: 'שלום! אשמח לברר מחיר וזמינות עבור המוצר:',
+        ariaFavAdd: 'הוסף למועדפים',
+        ariaFavRemove: 'הסר מהמועדפים',
+        ariaPrev: 'תמונה קודמת',
+        ariaNext: 'תמונה הבאה',
+        ariaClose: 'סגור',
+        ariaRemove: 'הסר מהעגלה',
+        ariaDec: 'הפחת כמות',
+        ariaInc: 'הוסף כמות'
+      },
+      en: {
+        pageTitle: 'BEAUTY STUDIO SHOP — Professional Beauty & Care',
+        searchPlaceholder: 'Search products...',
+        searchMobilePlaceholder: 'Search by name or brand...',
+        favorites: 'Favorites',
+        cart: 'Cart',
+        heroKicker: 'Professional Studio Essentials In Stock',
+        heroHeadline: 'Brows, Lashes & Everyday Elegance',
+        heroDelivery: 'Pickup or delivery by arrangement · WhatsApp',
+        heroOriginal: '100% Authentic Products',
+        sortLabel: 'Sort by:',
+        sortDefault: 'Featured',
+        sortPriceAsc: 'Price: Low to High',
+        sortPriceDesc: 'Price: High to Low',
+        filterActivePrefix: 'Active filter:',
+        filterSearch: 'search',
+        filterFound: 'found',
+        resetFilters: 'Show all products',
+        emptyFavTitle: 'No favorites yet',
+        emptyFavDesc: 'Tap the heart icon on any product card to save it here.',
+        emptySearchTitle: 'No products found',
+        emptySearchDesc: 'Try a different search term or switch categories.',
+        shadeLabel: 'Shade',
+        colorLabel: 'Color',
+        sizeLabel: 'Size',
+        addToCart: 'Add to Cart',
+        priceOnRequest: 'Price on request',
+        inquireWhatsApp: 'Ask on WhatsApp',
+        zoomTitle: 'Click to enlarge photo',
+        slideOf: 'of',
+        cartEmptyTitle: 'Your cart is empty',
+        cartEmptyDesc: 'Add items from the catalog to place your order.',
+        deliveryNote: 'Once you send your order via WhatsApp, we will confirm availability and arrange pickup or delivery.',
+        orderDetailsTitle: 'Order details (optional)',
+        nameLabel: 'Your name',
+        namePlaceholder: 'e.g., Anna',
+        commentLabel: 'Comment / delivery',
+        commentPlaceholder: 'Pickup, city, or preferred time...',
+        totalLabel: 'Total',
+        checkoutWhatsApp: 'Order via WhatsApp',
+        clearCart: 'Clear cart',
+        footerNote: 'Authentic products · Prices in ILS (₪) · WhatsApp orders +972 52-311-6211',
+        toastAdded: 'Added to cart',
+        toastFavAdded: 'Added to favorites',
+        toastFavRemoved: 'Removed from favorites',
+        toastCartCleared: 'Cart cleared',
+        toastOpeningWa: 'Opening WhatsApp with your order...',
+        waOrderHeader: 'Hello! New order from BEAUTY STUDIO SHOP:',
+        waQtyUnit: 'pcs',
+        waTotal: 'Total',
+        waName: 'Name',
+        waComment: 'Comment / delivery',
+        waInquiryPrefix: 'Hello! Could you please let me know the price and availability of:',
+        ariaFavAdd: 'Add to favorites',
+        ariaFavRemove: 'Remove from favorites',
+        ariaPrev: 'Previous photo',
+        ariaNext: 'Next photo',
+        ariaClose: 'Close',
+        ariaRemove: 'Remove item',
+        ariaDec: 'Decrease quantity',
+        ariaInc: 'Increase quantity'
+      }
+    };
+
+    /* Категории витрины */
+    const CATEGORIES = [
+      { id: 'all', label: { ru: 'Все товары', he: 'הכל', en: 'All' } },
+      { id: 'brows', label: { ru: 'Брови и ресницы', he: 'גבות וריסים', en: 'Brows & Lashes' } },
+      { id: 'pro', label: { ru: 'Спецсредства', he: 'חומרים מקצועיים', en: 'Professional Care' } },
+      { id: 'tights', label: { ru: 'Колготки и чулки', he: 'גרביונים וירכונים', en: 'Tights & Stockings' } }
+    ];
+
+    /* ==========================================================================
+       3. КАТАЛОГ ТОВАРОВ (25 ПОЗИЦИЙ НА 3 ЯЗЫКАХ, ЦЕНЫ В ₪, ПУТИ К images/)
+       ========================================================================== */
+    const PRODUCTS = [
+      // ==================== БРОВИ И РЕСНИЦЫ (12 позиций) ====================
+      {
+        id: 'bronsun-dye',
+        category: 'brows',
+        name: {
+          ru: 'BRONSUN Краска для бровей и ресниц',
+          he: 'BRONSUN צבע מקצועי לגבות וריסים',
+          en: 'BRONSUN Eyebrow & Eyelash Dye'
+        },
+        desc: {
+          ru: 'Стойкая профессиональная гель- и крем-краска, 15 мл',
+          he: 'צבע ג׳ל וקרם עמיד לשימוש מקצועי, 15 מ״ל',
+          en: 'Long-lasting professional gel & cream dye, 15 ml'
+        },
+        price: 50,
+        variantType: 'shade',
+        variants: [
+          {
+            label: { ru: '#5 Светло-коричневый', he: '#5 חום בהיר', en: '#5 Light Brown' },
+            color: '#9B6A44',
+            img: 'images/Eyebrow_dye_tube_and_box_40f6eaac.jpg'
+          },
+          {
+            label: { ru: '#6 Коричневый', he: '#6 חום', en: '#6 Brown' },
+            color: '#5C3B28',
+            img: 'images/Bronsun_lash_and_eyebrow_dye_0cb87281.jpg'
+          },
+          {
+            label: { ru: 'Крем-краска (#3–#7)', he: 'צבע קרם (#3–#7)', en: 'Cream Dye (#3–#7)' },
+            color: '#4A3429',
+            img: 'images/Eyebrow_dye_tubes_and_developer_1d1a4c4d.jpg'
+          }
+        ]
+      },
+      {
+        id: 'levissime-dye',
+        category: 'brows',
+        name: {
+          ru: 'LEVISSIME Краситель для бровей и ресниц Lash Color',
+          he: 'LEVISSIME צבע לגבות וריסים Lash Color',
+          en: 'LEVISSIME Lash Color Eyebrow & Lash Dye'
+        },
+        desc: {
+          ru: 'Мягкая формула с интенсивным пигментом, 15 мл',
+          he: 'פורמולה עדינה בעלת פיגמנט עמוק ועמיד, 15 מ״ל',
+          en: 'Gentle formula with rich, lasting pigment, 15 ml'
+        },
+        price: 50,
+        variantType: 'shade',
+        variants: [
+          {
+            label: { ru: '1-1 Графит', he: '1-1 גרפיט', en: '1-1 Graphite' },
+            color: '#3E4245',
+            img: 'images/LeviSsime_eyebrow_dye_tube_21db6c26.jpg'
+          },
+          {
+            label: { ru: '7-7 Светло-коричневый', he: '7-7 חום בהיר', en: '7-7 Light Brown' },
+            color: '#9A7248',
+            img: 'images/Eyebrow_dye_tube_product_photogr…_84a74731.jpg'
+          },
+          {
+            label: { ru: '3-7 Коричневый', he: '3-7 חום', en: '3-7 Brown' },
+            color: '#5B3429',
+            img: 'images/Eyebrow_dye_tubes_and_activator_9c7610a4.jpg'
+          }
+        ]
+      },
+      {
+        id: 'luxvisage-brow-gel',
+        category: 'brows',
+        name: {
+          ru: 'LUXVISAGE Гель для бровей Brow Super Fix 12H',
+          he: 'LUXVISAGE ג׳ל גבות Brow Super Fix 12H',
+          en: 'LUXVISAGE Brow Super Fix 12H Eyebrow Gel'
+        },
+        desc: {
+          ru: 'Прозрачный гель суперсильной фиксации на 12 часов',
+          he: 'ג׳ל שקוף לקיבוע חזק במיוחד עד 12 שעות',
+          en: 'Clear super-strong hold brow gel for up to 12 hours'
+        },
+        price: 30,
+        images: ['images/Brow_gel_tube_with_wand_984fca09.jpg']
+      },
+      {
+        id: 'luxvisage-eyebrow-pencil',
+        category: 'brows',
+        name: {
+          ru: 'LUXVISAGE Пудровый карандаш для бровей Eyebrow Pencil',
+          he: 'LUXVISAGE עיפרון גבות פודרתי Eyebrow Pencil',
+          en: 'LUXVISAGE Powder Eyebrow Pencil'
+        },
+        desc: {
+          ru: 'Стойкий пудровый финиш и удобная щёточка на колпачке',
+          he: 'גימור פודרתי טבעי ועמיד עם מברשת סירוק',
+          en: 'Long-wear natural powdery finish with built-in brush'
+        },
+        price: 35,
+        variantType: 'shade',
+        variants: [
+          {
+            label: { ru: '101 Русый', he: '101 בלונד אפרפר', en: '101 Ash Blonde' },
+            color: '#8C7E71',
+            img: 'images/LUXVISAGE_powder_eyebrow_pencil_…_da44f231.jpg'
+          },
+          {
+            label: { ru: '102 Шатен', he: '102 חום טבעי', en: '102 Chestnut' },
+            color: '#6D5B4E',
+            img: 'images/Eyebrow_pencil_with_spoolie_brush_f0607e62.jpg'
+          },
+          {
+            label: { ru: '104 Темно-коричневый', he: '104 חום כהה', en: '104 Dark Brown' },
+            color: '#3F2E26',
+            img: 'images/LUXVISAGE_eyebrow_pencil_product…_d4cb097c.jpg'
+          }
+        ]
+      },
+      {
+        id: 'luxvisage-browki',
+        category: 'brows',
+        name: {
+          ru: 'LUXVISAGE Карандаш для бровей BROWki',
+          he: 'LUXVISAGE עיפרון גבות BROWki',
+          en: 'LUXVISAGE BROWki Eyebrow Pencil'
+        },
+        desc: {
+          ru: 'Мягкая стойкая текстура со спиральной щёточкой',
+          he: 'מרקם רך ועמיד עם מברשת ספירלית מובנית',
+          en: 'Soft long-wear formula with a spiral spoolie brush'
+        },
+        price: 35,
+        variantType: 'shade',
+        variants: [
+          {
+            label: { ru: '404 Ash Brown', he: '404 חום אפרפר', en: '404 Ash Brown' },
+            color: '#5A4A42',
+            img: 'images/Eyebrow_pencil_on_clean_background_e5f8b74c.jpg'
+          },
+          {
+            label: { ru: '403 Smoky', he: '403 מעושן', en: '403 Smoky' },
+            color: '#4D3D37',
+            img: 'images/Eyebrow_pencil_on_clean_background_e5f8b74c.jpg'
+          },
+          {
+            label: { ru: '401 Taupe', he: '401 טאופ', en: '401 Taupe' },
+            color: '#8C786A',
+            img: 'images/Eyebrow_pencil_on_clean_background_e5f8b74c.jpg'
+          }
+        ]
+      },
+      {
+        id: 'freiaviver-slanted',
+        category: 'brows',
+        name: {
+          ru: 'FREIAVIVER Пинцет для бровей скошенный',
+          he: 'FREIAVIVER פינצטה מקצועית אלכסונית לגבות',
+          en: 'FREIAVIVER Slanted Eyebrow Tweezers'
+        },
+        desc: {
+          ru: 'Ручная заточка, плотное смыкание, 95 мм',
+          he: 'השחזה ידנית וסגירה מדויקת לאחיזת כל שערה, 95 מ״מ',
+          en: 'Hand-sharpened slanted tips with tight grip, 95 mm'
+        },
+        price: 50,
+        images: [
+          'images/Eyebrow_tweezers_product_photogr…_33c24fc7.jpg',
+          'images/Slanted_eyebrow_tweezers_isolated_3ab5ee12.jpg'
+        ]
+      },
+      {
+        id: 'freiaviver-pointed',
+        category: 'brows',
+        name: {
+          ru: 'FREIAVIVER Пинцет для бровей точечный',
+          he: 'FREIAVIVER פינצטה נקודתית מדויקת',
+          en: 'FREIAVIVER Precision Pointed Tweezers'
+        },
+        desc: {
+          ru: 'Тонкие кончики для коротких и вросших волосков',
+          he: 'קצוות דקים במיוחד לשערות קצרות וצמיחה פנימית',
+          en: 'Ultra-fine pointed tips for short and ingrown hairs'
+        },
+        price: 60,
+        images: [
+          'images/Precision_eyebrow_tweezers_studi…_388dcc5f.jpg',
+          'images/Precision_tweezers_on_clean_surface_e628ce4f.jpg'
+        ]
+      },
+      {
+        id: 'huilargan-usma',
+        category: 'brows',
+        name: {
+          ru: 'Huilargan Масло усьмы USMA SEED OIL',
+          he: 'Huilargan שמן אוסמה לצמיחת ריסים וגבות',
+          en: 'Huilargan USMA SEED OIL for Lashes & Brows'
+        },
+        desc: {
+          ru: '100% натуральное масло холодного отжима с витамином E, 12 мл',
+          he: '100% שמן טבעי בכבישה קרה לחיזוק ועידוד צמיחה, 12 מ״ל',
+          en: '100% natural cold-pressed seed oil for growth & care, 12 ml'
+        },
+        price: 40,
+        images: [
+          'images/Usma_seed_oil_bottle_photography_8e78bd2d.jpg',
+          'images/Eyelash_and_eyebrow_serum_bottle_9484f7b3.jpg'
+        ]
+      },
+      {
+        id: 'belor-intellect-zoom',
+        category: 'brows',
+        name: {
+          ru: 'Belor Design Тушь для ресниц Intellect Zoom (чёрная)',
+          he: 'Belor Design מסקרה שחורה Intellect Zoom',
+          en: 'Belor Design Intellect Zoom Mascara (Black)'
+        },
+        desc: {
+          ru: 'Wow-объём, удлинение и стойкий эффект термотуши',
+          he: 'נפח, הארכה ועמידות בפורמולה תרמית יורדת במים חמים',
+          en: 'Wow-volume, length, and smudge-proof tubing effect'
+        },
+        price: 45,
+        images: [
+          'images/Mascara_tube_and_wand_46746a62.jpg',
+          'images/Mascara_product_photography_shot_c53cb242.jpg'
+        ]
+      },
+      {
+        id: 'you-really-hyping',
+        category: 'brows',
+        name: {
+          ru: 'RELOUIS Термотушь Y.O.U. Really Hyping (чёрная)',
+          he: 'RELOUIS מסקרה תרמית שחורה Y.O.U. Really Hyping',
+          en: 'RELOUIS Y.O.U. Really Hyping Tubing Mascara (Black)'
+        },
+        desc: {
+          ru: 'Объёмная термотушь, смывается «трубочками» тёплой водой',
+          he: 'מסקרת נפח תרמית, נשטפת בקלות במים חמים ללא מריחות',
+          en: 'Volumizing tubing mascara, washes off easily with warm water'
+        },
+        price: 35,
+        images: [
+          'images/Mascara_tube_and_wand_6ecdf246.jpg',
+          'images/Mascara_tube_product_photography_50453cf1.jpg',
+          'images/Mascara_tube_product_photography_c511a727.jpg'
+        ]
+      },
+      {
+        id: 'relouis-touche',
+        category: 'brows',
+        name: {
+          ru: 'RELOUIS Тушь для ресниц Touché (чёрная)',
+          he: 'RELOUIS מסקרה שחורה Touché',
+          en: 'RELOUIS Touché Mascara (Black)'
+        },
+        desc: {
+          ru: 'Суперобъём и аккуратное разделение каждой ресницы',
+          he: 'נפח מרשים והפרדה מדויקת של כל ריס',
+          en: 'Super volume and crisp separation for every lash'
+        },
+        price: 40,
+        images: ['images/Pink_mascara_wand_applicator_brush_81883985.jpg']
+      },
+      {
+        id: 'you-burgundy-spritz',
+        category: 'brows',
+        name: {
+          ru: 'RELOUIS Термотушь Y.O.U. 03 Burgundy Spritz (бордовая)',
+          he: 'RELOUIS מסקרה תרמית בורדו Y.O.U. 03 Burgundy Spritz',
+          en: 'RELOUIS Y.O.U. 03 Burgundy Spritz Tubing Mascara'
+        },
+        desc: {
+          ru: 'Выразительный бордовый оттенок, смывается тёплой водой',
+          he: 'גוון בורדו עשיר ומרשים, נשטפת בקלות במים חמים',
+          en: 'Rich burgundy shade, washes off cleanly with warm water'
+        },
+        price: 50,
+        images: [
+          'images/Mascara_tube_product_photography_fdd86fec.jpg',
+          'images/Mascara_tube_on_minimalist_backg…_79a636de.jpg',
+          'images/Burgundy_mascara_bottle_and_wand_4afe208f.jpg'
+        ]
+      },
+
+      // ==================== СПЕЦСРЕДСТВА (10 позиций) ====================
+      {
+        id: 'bronsun-oxidant-3',
+        category: 'pro',
+        name: {
+          ru: 'BRONSUN Оксидант-крем 3%',
+          he: 'BRONSUN חמצן קרם 3%',
+          en: 'BRONSUN Cream Developer 3%'
+        },
+        desc: {
+          ru: 'Профессиональный окислитель для краски бровей и ресниц, 30 мл',
+          he: 'קרם חמצן מקצועי לערבוב עם צבע גבות וריסים, 30 מ״ל',
+          en: 'Professional cream developer for brow & lash tint, 30 ml'
+        },
+        price: 35,
+        images: [
+          'images/Developer_bottles_arranged_on_su…_91f769b0.jpg',
+          'images/Oxidant_milk_bottle_product_phot…_fee6567d.jpg'
+        ]
+      },
+      {
+        id: 'bronsun-remover',
+        category: 'pro',
+        name: {
+          ru: 'BRONSUN Ремувер для удаления краски с кожи',
+          he: 'BRONSUN מסיר צבע מהעור Dye Remover',
+          en: 'BRONSUN Skin Dye Remover'
+        },
+        desc: {
+          ru: 'Бережно и быстро удаляет излишки краски с кожи, 30 мл',
+          he: 'מסיר בעדינות וביעילות שאריות צבע מהעור, 30 מ״ל',
+          en: 'Gently removes tint marks from skin during coloring, 30 ml'
+        },
+        price: 50,
+        images: ['images/BRONSUN_dye_remover_bottle_studi…_37ea575e.jpg']
+      },
+      {
+        id: 'levissime-activator',
+        category: 'pro',
+        name: {
+          ru: 'LEVISSIME Оксидант-крем Lash Activator 1.8%',
+          he: 'LEVISSIME חמצן קרם Lash Activator 1.8%',
+          en: 'LEVISSIME Lash Activator 1.8%'
+        },
+        desc: {
+          ru: 'Деликатный активатор для чувствительных глаз, 90 мл',
+          he: 'אקטיבטור עדין במיוחד המתאים גם לעיניים רגישות, 90 מ״ל',
+          en: 'Gentle cream peroxide suitable for sensitive eyes, 90 ml'
+        },
+        price: 55,
+        images: ['images/LeviSsime_Lash_Activator_bottle_b188456f.jpg']
+      },
+      {
+        id: 'levissime-diluter',
+        category: 'pro',
+        name: {
+          ru: 'LEVISSIME Дилютер (разбавитель) #0 Gloss',
+          he: 'LEVISSIME מדלל צבע #0 Gloss',
+          en: 'LEVISSIME Color Diluter #0 Gloss'
+        },
+        desc: {
+          ru: 'Бесцветный корректор для регулировки насыщенности, 15 мл',
+          he: 'מדלל שקוף לוויסות עוצמת הגוון והברק, 15 מ״ל',
+          en: 'Clear dye diluter for customizing shade intensity, 15 ml'
+        },
+        price: 60,
+        images: ['images/Levissime_diluter.jpg']
+      },
+      {
+        id: 'bronsun-diluter',
+        category: 'pro',
+        name: {
+          ru: 'BRONSUN Дилютер (разбавитель) #0 Clear',
+          he: 'BRONSUN מדלל צבע #0 Clear',
+          en: 'BRONSUN Eyebrow Dye Diluter #0 Clear'
+        },
+        desc: {
+          ru: 'Бесцветный разбавитель для натуральных техник, 15 мл',
+          he: 'מדלל שקוף לצביעת גבות בטכניקות טבעיות, 15 מ״ל',
+          en: 'Clear diluter for soft, natural brow tinting techniques, 15 ml'
+        },
+        price: 60,
+        images: ['images/Eyebrow_dye_tube_and_box_409bd17f.jpg']
+      },
+      {
+        id: 'lucky-master-lami',
+        category: 'pro',
+        name: {
+          ru: 'Lucky Master Набор для ламинирования бровей и ресниц',
+          he: 'Lucky Master ערכת למינציה לגבות וריסים',
+          en: 'Lucky Master Brow & Lash Lamination Kit'
+        },
+        desc: {
+          ru: '3 этапа на основе цистеамина: Lifting, Volume, Care (3 × 5 мл)',
+          he: 'ערכת 3 שלבים מבוססת ציסטאמין: Lifting, Volume, Care',
+          en: '3-step cysteamine formula: Lifting, Volume, Care (3 × 5 ml)'
+        },
+        price: 130,
+        images: ['images/Lash_lamination_set_bottles_12925ce8.jpg']
+      },
+      {
+        id: 'tuki-lami',
+        category: 'pro',
+        name: {
+          ru: 'Tuki Набор для ламинирования бровей и ресниц',
+          he: 'Tuki ערכת למינציה לגבות וריסים',
+          en: 'Tuki Brow & Lash Lamination Kit'
+        },
+        desc: {
+          ru: 'Полная система 3 этапа: Лифтинг, Объём, Увлажнение',
+          he: 'מערכת 3 שלבים מלאה: הרמה, נפח ולחות',
+          en: 'Complete 3-step system: Lifting, Volume, Hydration'
+        },
+        price: 165,
+        images: ['images/Brow_lamination_kit_display_c65904c0.jpg']
+      },
+      {
+        id: 'novel-lami',
+        category: 'pro',
+        name: {
+          ru: 'Novel Набор для ламинирования бровей и ресниц',
+          he: 'Novel ערכת למינציה לגבות וריסים',
+          en: 'Novel Brow & Lash Lamination Kit'
+        },
+        desc: {
+          ru: 'Профессиональная система для долговременной укладки',
+          he: 'ערכה מקצועית לעיצוב והרמת גבות וריסים לאורך זמן',
+          en: 'Professional long-lasting brow & lash lamination system'
+        },
+        price: 230,
+        images: ['images/Novel_lamination_set.jpg']
+      },
+      {
+        id: 'bronsun-lami',
+        category: 'pro',
+        name: {
+          ru: 'BRONSUN Набор для ламинирования бровей (#1, #2, #3)',
+          he: 'BRONSUN ערכת למינציה לגבות (#1, #2, #3)',
+          en: 'BRONSUN Brow Lamination Kit (#1, #2, #3)'
+        },
+        desc: {
+          ru: 'Составы #1 Lift, #2 Sculpt и #3 Essence на цистеамине',
+          he: 'שלבים #1 Lift, #2 Sculpt ו-#3 Essence בפורמולה עדינה',
+          en: 'Steps #1 Lift, #2 Sculpt & #3 Essence gentle cysteamine kit'
+        },
+        price: 210,
+        images: [
+          'images/BRONSUN_Brow_Lamination_Set_ae271fc9.jpg',
+          'images/Brow_lamination_kit_bottles_disp…_064e7950.jpg',
+          'images/Bronsun_Brow_Essence_bottle_disp…_8e066bda.jpg'
+        ]
+      },
+      {
+        id: 'charm-cleo-masks',
+        category: 'pro',
+        name: {
+          ru: 'CHARM CLEO Laboratory Альгинатные маски',
+          he: 'CHARM CLEO Laboratory מסכות אלגינט מקצועיות',
+          en: 'CHARM CLEO Laboratory Alginate Masks'
+        },
+        desc: {
+          ru: 'Ультралифтинг, экспресс-лифтинг, с морскими водорослями',
+          he: 'אולטרה-ליפטינג, אקספרס-ליפטינג ואצות ים לטיפוח הפנים',
+          en: 'Ultra-lifting, express-lifting & marine algae facial masks'
+        },
+        price: null, // Цена по запросу
+        images: ['images/Charm_Cleo_cosmetic_jars_arranged_3591854c.jpg']
+      },
+
+      // ==================== КОЛГОТКИ И ЧУЛКИ (3 позиции) ====================
+      {
+        id: 'conte-20-slimfit',
+        category: 'tights',
+        name: {
+          ru: 'Conte Elegant Колготки SLIMFIT 20 DEN',
+          he: 'Conte Elegant גרביונים מחטבים SLIMFIT 20 DEN',
+          en: 'Conte Elegant SLIMFIT 20 DEN Tights'
+        },
+        desc: {
+          ru: 'Эластичные колготки с широким моделирующим поясом',
+          he: 'גרביונים אלסטיים עם חגורה רחבה לחיטוב המותן',
+          en: 'Sheer elastic tights with a wide tummy-shaping waistband'
+        },
+        price: 45,
+        variantType: 'color',
+        variants: [
+          {
+            label: { ru: 'Чёрный', he: 'שחור', en: 'Black' },
+            color: '#1E1D1C',
+            img: 'images/Black_sheer_tights_displayed_a2b64c32.jpg'
+          },
+          {
+            label: { ru: 'Натуральный', he: "טבעי (בז')", en: 'Natural' },
+            color: '#C59B76',
+            img: 'images/Sheer_shaping_tights_with_lace_e35f4498.jpg'
+          }
+        ],
+        sizes: ['2', '3', '4']
+      },
+      {
+        id: 'conte-40-sensitive',
+        category: 'tights',
+        name: {
+          ru: 'Conte Elegant Колготки STYLE SENSITIVE 40 DEN',
+          he: 'Conte Elegant גרביונים מחטבים STYLE SENSITIVE 40 DEN',
+          en: 'Conte Elegant STYLE SENSITIVE 40 DEN Tights'
+        },
+        desc: {
+          ru: 'Корректирующие колготки с плотными кружевными трусиками',
+          he: 'גרביונים מחטבים עם תחתון תחרה אלגנטי ומעצב',
+          en: 'Shaping tights with soft lace control-top briefs'
+        },
+        price: 55,
+        variantType: 'color',
+        variants: [
+          {
+            label: { ru: 'Чёрный', he: 'שחור', en: 'Black' },
+            color: '#1E1D1C',
+            img: 'images/Black_shaping_tights_presentation_be7c58bd.jpg'
+          },
+          {
+            label: { ru: 'Натуральный', he: "טבעי (בז')", en: 'Natural' },
+            color: '#C59B76',
+            img: 'images/Sheer_shaping_tights_with_lace_e35f4498.jpg'
+          },
+          {
+            label: { ru: 'Тёмный / Мокко', he: 'חום מוקה', en: 'Dark / Mocha' },
+            color: '#4A3730',
+            img: "images/Women's_sheer_tights_displayed_e2880ea5.jpg"
+          }
+        ],
+        sizes: ['2', '3', '4']
+      },
+      {
+        id: 'conte-20-class',
+        category: 'tights',
+        name: {
+          ru: 'Conte Elegant Чулки CLASS 20 DEN',
+          he: 'Conte Elegant ירכונים עם תחרה CLASS 20 DEN',
+          en: 'Conte Elegant CLASS 20 DEN Stockings'
+        },
+        desc: {
+          ru: 'Тонкие шелковистые чулки с ажурной силиконовой резинкой',
+          he: 'ירכונים דקים במגע משי עם פס תחרה וסיליקון',
+          en: 'Silky sheer stockings with stay-up silicone lace top'
+        },
+        price: 50,
+        variantType: 'color',
+        variants: [
+          {
+            label: { ru: 'Чёрный', he: 'שחור', en: 'Black' },
+            color: '#1E1D1C',
+            img: 'images/Black_stockings_and_high_heels_054f06b7.jpg'
+          },
+          {
+            label: { ru: 'Натуральный', he: "טבעי (בז')", en: 'Natural' },
+            color: '#C59B76',
+            img: "images/Women's_stockings_with_lace_top_eaa54c26.jpg"
+          }
+        ],
+        extraImages: ["images/Women's_stockings_with_lace_top_eaa54c26.jpg"],
+        sizes: ['1–2', '3–4']
+      }
+    ];
+
+    /* ==========================================================================
+       4. СОСТОЯНИЕ ПРИЛОЖЕНИЯ И ХРАНИЛИЩЕ LOCALSTORAGE
+       ========================================================================== */
+    const STORAGE_KEYS = {
+      lang: 'beauty_studio_v3_lang',
+      cart: 'beauty_studio_v3_cart',
+      favorites: 'beauty_studio_v3_favs',
+      customer: 'beauty_studio_v3_customer'
+    };
+
+    const state = {
+      lang: STORE_CONFIG.defaultLang,
+      activeCategory: 'all',
+      searchQuery: '',
+      sortBy: 'default',
+      onlyFavorites: false,
+      selectedVariants: {}, // { [productId]: variantIndex }
+      selectedSizes: {},    // { [productId]: sizeIndex }
+      activeSlides: {},     // { [productId]: slideIndex }
+      favorites: [],
+      cart: [],             // [{ key, productId, vIdx, sIdx, qty }]
+      customer: { name: '', comment: '' },
+      lightbox: { isOpen: false, productId: null, slideIndex: 0 }
+    };
+
+    function loadPersistedState() {
+      try {
+        const savedLang = localStorage.getItem(STORAGE_KEYS.lang);
+        if (savedLang && UI_TEXT[savedLang]) {
+          state.lang = savedLang;
+        }
+        const savedCart = JSON.parse(localStorage.getItem(STORAGE_KEYS.cart) || '[]');
+        if (Array.isArray(savedCart)) {
+          state.cart = savedCart.filter(item => item && getProductById(item.productId) && item.qty > 0);
+        }
+        const savedFavs = JSON.parse(localStorage.getItem(STORAGE_KEYS.favorites) || '[]');
+        if (Array.isArray(savedFavs)) {
+          state.favorites = savedFavs.filter(id => Boolean(getProductById(id)));
+        }
+        const savedCust = JSON.parse(localStorage.getItem(STORAGE_KEYS.customer) || 'null');
+        if (savedCust && typeof savedCust === 'object') {
+          state.customer = {
+            name: savedCust.name || '',
+            comment: savedCust.comment || ''
+          };
+        }
+      } catch (e) {}
+    }
+
+    function saveLang() {
+      try { localStorage.setItem(STORAGE_KEYS.lang, state.lang); } catch (e) {}
+    }
+    function saveCart() {
+      try { localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(state.cart)); } catch (e) {}
+    }
+    function saveFavorites() {
+      try { localStorage.setItem(STORAGE_KEYS.favorites, JSON.stringify(state.favorites)); } catch (e) {}
+    }
+    function saveCustomer() {
+      try { localStorage.setItem(STORAGE_KEYS.customer, JSON.stringify(state.customer)); } catch (e) {}
+    }
+
+    /* ==========================================================================
+       5. ЛОКАЛИЗАЦИЯ, ГАЛЕРЕЯ И ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+       ========================================================================== */
+    function t(key) {
+      return (UI_TEXT[state.lang] && UI_TEXT[state.lang][key]) || UI_TEXT.ru[key] || '';
+    }
+
+    function loc(obj) {
+      if (!obj) return '';
+      if (typeof obj === 'string') return obj;
+      return obj[state.lang] || obj.ru || obj.en || '';
+    }
+
+    function getProductById(id) {
+      return PRODUCTS.find(p => p.id === id) || null;
+    }
+
+    /**
+     * Формирует единый список уникальных фото карточки + точный индекс фото для каждого варианта.
+     */
+    function getProductGallery(product) {
+      const gallery = [];
+      const srcToIndex = new Map();
+
+      function pushUnique(src, captionObj) {
+        if (!src) return 0;
+        if (srcToIndex.has(src)) return srcToIndex.get(src);
+        const idx = gallery.length;
+        srcToIndex.set(src, idx);
+        gallery.push({ src, caption: captionObj || null });
+        return idx;
+      }
+
+      const variantSlideIndices = [];
+      if (Array.isArray(product.variants)) {
+        product.variants.forEach(v => {
+          variantSlideIndices.push(pushUnique(v.img, v.label));
+        });
+      }
+      if (Array.isArray(product.images)) {
+        product.images.forEach(src => pushUnique(src, null));
+      }
+      if (Array.isArray(product.extraImages)) {
+        product.extraImages.forEach(src => pushUnique(src, null));
+      }
+
+      return { gallery, variantSlideIndices };
+    }
+
+    function getSelectedVariantIndex(product) {
+      if (!product.variants || !product.variants.length) return -1;
+      const idx = state.selectedVariants[product.id];
+      return typeof idx === 'number' && idx >= 0 && idx < product.variants.length ? idx : 0;
+    }
+
+    function getSelectedSizeIndex(product) {
+      if (!product.sizes || !product.sizes.length) return -1;
+      const idx = state.selectedSizes[product.id];
+      return typeof idx === 'number' && idx >= 0 && idx < product.sizes.length ? idx : 0;
+    }
+
+    function getCurrentSelection(product) {
+      const vIdx = getSelectedVariantIndex(product);
+      const sIdx = getSelectedSizeIndex(product);
+      const key = `${product.id}__${vIdx}__${sIdx}`;
+      return { key, vIdx, sIdx };
+    }
+
+    function getCartItemByKey(key) {
+      return state.cart.find(item => item.key === key) || null;
+    }
+
+    function formatPrice(amount) {
+      return `${amount.toLocaleString('en-US')} ${STORE_CONFIG.currency}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function buildFallbackMarkup(product, imgObj) {
+      const name = loc(product.name);
+      return `
+        <div class="img-fallback">
+          <div class="img-fallback-monogram">BEAUTY STUDIO</div>
+          <div class="img-fallback-title">${escapeHtml(name)}</div>
+          <div class="img-fallback-path">${escapeHtml(imgObj.src)}</div>
+        </div>
+      `;
+    }
+
+    function attachImageFallback(imgEl, product, imgObj, slideNumber, isThumb) {
+      imgEl.addEventListener('error', () => {
+        const parent = imgEl.parentElement;
+        if (!parent) return;
+        imgEl.remove();
+        if (isThumb) {
+          const span = document.createElement('span');
+          span.className = 'thumb-fallback';
+          span.textContent = String(slideNumber);
+          parent.appendChild(span);
+        } else {
+          const wrap = document.createElement('div');
+          wrap.innerHTML = buildFallbackMarkup(product, imgObj);
+          if (wrap.firstElementChild) {
+            parent.insertBefore(wrap.firstElementChild, parent.firstChild);
+          }
+        }
+      }, { once: true });
+    }
+
+    function showToast(message) {
+      const stack = document.getElementById('toastStack');
+      if (!stack) return;
+      const el = document.createElement('div');
+      el.className = 'toast-item';
+      el.textContent = message;
+      stack.appendChild(el);
+      setTimeout(() => {
+        el.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        setTimeout(() => el.remove(), 260);
+      }, 2200);
+    }
+
+    function openWhatsAppInquiry(product) {
+      const text = `${t('waInquiryPrefix')} ${loc(product.name)}`;
+      const phone = String(STORE_CONFIG.whatsappPhone || '').replace(/\D/g, '');
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    /* ==========================================================================
+       6. ПЕРЕКЛЮЧЕНИЕ ЯЗЫКА И ПРИМЕНЕНИЕ RTL/LTR
+       ========================================================================== */
+    function applyLanguageUI() {
+      const isRtl = state.lang === 'he';
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+      document.title = t('pageTitle');
+
+      // Активная кнопка в переключателе языков
+      document.querySelectorAll('#langSwitcher .lang-btn').forEach(btn => {
+        const active = btn.dataset.lang === state.lang;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+
+      // Тексты шапки, hero, сортировки и подвала
+      document.getElementById('desktopSearchInput').placeholder = t('searchPlaceholder');
+      document.getElementById('mobileSearchInput').placeholder = t('searchMobilePlaceholder');
+      document.getElementById('favBtnLabel').textContent = t('favorites');
+      document.getElementById('cartBtnLabel').textContent = t('cart');
+      document.getElementById('favFilterBtn').title = t('favorites');
+      document.getElementById('openCartBtn').setAttribute('aria-label', t('cart'));
+      document.getElementById('mobileSearchToggle').setAttribute('aria-label', t('searchPlaceholder'));
+
+      document.getElementById('heroKicker').textContent = t('heroKicker');
+      document.getElementById('heroHeadline').textContent = t('heroHeadline');
+      document.getElementById('heroDeliveryBadge').textContent = t('heroDelivery');
+      document.getElementById('heroOriginalBadge').textContent = t('heroOriginal');
+
+      document.getElementById('sortLabel').textContent = t('sortLabel');
+      const sortSelect = document.getElementById('sortSelect');
+      sortSelect.innerHTML = `
+        <option value="default">${escapeHtml(t('sortDefault'))}</option>
+        <option value="price-asc">${escapeHtml(t('sortPriceAsc'))}</option>
+        <option value="price-desc">${escapeHtml(t('sortPriceDesc'))}</option>
+      `;
+      sortSelect.value = state.sortBy;
+
+      document.getElementById('resetFilterBtn').textContent = t('resetFilters');
+      document.getElementById('footerNote').textContent = t('footerNote');
+      document.getElementById('drawerTitleText').textContent = t('cart');
+      document.getElementById('closeCartBtn').setAttribute('aria-label', t('ariaClose'));
+      document.getElementById('lightboxCloseBtn').setAttribute('aria-label', t('ariaClose'));
+
+      updateHeaderBadges();
+      renderCatalog();
+
+      if (document.getElementById('cartBackdrop').classList.contains('is-open')) {
+        renderCartDrawer();
+      }
+      if (state.lightbox.isOpen) {
+        renderLightboxContent();
+      }
+    }
+
+    function setLanguage(lang) {
+      if (!UI_TEXT[lang] || lang === state.lang) return;
+      state.lang = lang;
+      saveLang();
+      applyLanguageUI();
+    }
+
+    /* ==========================================================================
+       7. РЕНДЕР КАТЕГОРИЙ, СЧЁТЧИКОВ И КАТАЛОГА
+       ========================================================================== */
+    function renderCategoryPills() {
+      document.getElementById('categoryPills').innerHTML = CATEGORIES.map(cat => {
+        const count = cat.id === 'all'
+          ? PRODUCTS.length
+          : PRODUCTS.filter(p => p.category === cat.id).length;
+        const active = !state.onlyFavorites && state.activeCategory === cat.id;
+        return `
+          <button type="button" class="cat-pill ${active ? 'is-active' : ''}" data-category="${cat.id}">
+            <span>${escapeHtml(loc(cat.label))}</span>
+            <span class="cat-pill-count">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function updateHeaderBadges() {
+      const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      ['cartCountBadge', 'drawerCountBadge'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = String(totalItems);
+        el.classList.toggle('is-hidden', totalItems === 0);
+      });
+
+      const favCount = state.favorites.length;
+      const favBadge = document.getElementById('favCountBadge');
+      favBadge.textContent = String(favCount);
+      favBadge.classList.toggle('is-hidden', favCount === 0);
+      document.getElementById('favFilterBtn').classList.toggle('is-active', state.onlyFavorites);
+    }
+
+    function getFilteredProducts() {
+      const q = state.searchQuery.trim().toLowerCase();
+
+      let list = PRODUCTS.filter(product => {
+        if (state.onlyFavorites && !state.favorites.includes(product.id)) return false;
+        if (!state.onlyFavorites && state.activeCategory !== 'all' && product.category !== state.activeCategory) return false;
+        if (q) {
+          // Ищем сразу по всем трём языкам, чтобы запрос находил товар вне зависимости от раскладки
+          const allNames = Object.values(product.name).join(' ');
+          const allDescs = Object.values(product.desc).join(' ');
+          const allVars = product.variants
+            ? product.variants.map(v => Object.values(v.label).join(' ')).join(' ')
+            : '';
+          const haystack = `${allNames} ${allDescs} ${allVars}`.toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (state.sortBy === 'price-asc') {
+        list = [...list].sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity));
+      } else if (state.sortBy === 'price-desc') {
+        list = [...list].sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
+      }
+
+      return list;
+    }
+
+    function updateFilterBanner(visibleCount) {
+      const bar = document.getElementById('activeFilterBar');
+      const text = document.getElementById('activeFilterText');
+      const hasFilter = state.onlyFavorites || state.searchQuery.trim().length > 0;
+      bar.classList.toggle('is-visible', hasFilter);
+
+      if (hasFilter) {
+        const parts = [];
+        if (state.onlyFavorites) parts.push(t('favorites'));
+        if (state.searchQuery.trim()) parts.push(`${t('filterSearch')} «${state.searchQuery.trim()}»`);
+        text.textContent = `${t('filterActivePrefix')} ${parts.join(' · ')} (${t('filterFound')}: ${visibleCount})`;
+      }
+    }
+
+    function buildCardCtaMarkup(product, cartItem) {
+      if (product.price === null) {
+        return `
+          <button type="button" class="btn-outline-wa" data-action="wa-inquiry">
+            <span>${escapeHtml(t('inquireWhatsApp'))}</span>
+          </button>
+        `;
+      }
+      if (cartItem && cartItem.qty > 0) {
+        return `
+          <div class="qty-stepper" aria-label="${escapeHtml(t('cart'))}">
+            <button type="button" class="qty-step-btn" data-action="dec-cart" aria-label="${escapeHtml(t('ariaDec'))}">−</button>
+            <span class="qty-step-val">${cartItem.qty}</span>
+            <button type="button" class="qty-step-btn" data-action="inc-cart" aria-label="${escapeHtml(t('ariaInc'))}">+</button>
+          </div>
+        `;
+      }
+      return `
+        <button type="button" class="btn-primary" data-action="add-cart">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span>${escapeHtml(t('addToCart'))}</span>
+        </button>
+      `;
+    }
+
+    function populateProductCard(card, product) {
+      const { gallery } = getProductGallery(product);
+      const count = gallery.length;
+      let currentSlide = state.activeSlides[product.id] || 0;
+      if (currentSlide >= count) {
+        currentSlide = 0;
+        state.activeSlides[product.id] = 0;
+      }
+
+      const activeImg = gallery[currentSlide] || { src: '', caption: null };
+      const isFav = state.favorites.includes(product.id);
+      const sel = getCurrentSelection(product);
+      const cartItem = getCartItemByKey(sel.key);
+
+      const variantTitle = product.variantType === 'color' ? t('colorLabel') : t('shadeLabel');
+      const selectedVariantLabel = sel.vIdx >= 0 ? loc(product.variants[sel.vIdx].label) : '';
+      const selectedSizeLabel = sel.sIdx >= 0 ? product.sizes[sel.sIdx] : '';
+
+      card.innerHTML = `
+        <div class="card-gallery-stage" data-action="open-lightbox" title="${escapeHtml(t('zoomTitle'))}">
+          <button type="button" class="fav-btn ${isFav ? 'is-fav' : ''}" data-action="toggle-fav" aria-label="${escapeHtml(isFav ? t('ariaFavRemove') : t('ariaFavAdd'))}">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </button>
+
+          ${count > 1 ? `
+            <button type="button" class="gallery-arrow gallery-arrow-prev" data-action="prev-slide" aria-label="${escapeHtml(t('ariaPrev'))}">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button type="button" class="gallery-arrow gallery-arrow-next" data-action="next-slide" aria-label="${escapeHtml(t('ariaNext'))}">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+            <div class="gallery-dots" aria-hidden="true">
+              ${gallery.map((_, i) => `<span class="gallery-dot ${i === currentSlide ? 'is-active' : ''}"></span>`).join('')}
+            </div>
+            <span class="slide-counter">${currentSlide + 1} / ${count}</span>
+          ` : ''}
+        </div>
+
+        <div class="card-body">
+          <h3 class="card-title">${escapeHtml(loc(product.name))}</h3>
+          <p class="card-subtitle">${escapeHtml(loc(product.desc))}</p>
+
+          ${product.variants && product.variants.length ? `
+            <div class="selector-group">
+              <div class="selector-label">${escapeHtml(variantTitle)}: <strong>${escapeHtml(selectedVariantLabel)}</strong></div>
+              <div class="option-pills">
+                ${product.variants.map((v, idx) => `
+                  <button type="button" class="option-pill ${idx === sel.vIdx ? 'is-selected' : ''}" data-action="select-variant" data-variant-index="${idx}">
+                    ${v.color ? `<span class="swatch-dot" style="background-color:${escapeHtml(v.color)};"></span>` : ''}
+                    <span>${escapeHtml(loc(v.label))}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          ${product.sizes && product.sizes.length ? `
+            <div class="selector-group">
+              <div class="selector-label">${escapeHtml(t('sizeLabel'))}: <strong>${escapeHtml(selectedSizeLabel)}</strong></div>
+              <div class="option-pills">
+                ${product.sizes.map((sz, idx) => `
+                  <button type="button" class="option-pill size-pill ${idx === sel.sIdx ? 'is-selected' : ''}" data-action="select-size" data-size-index="${idx}">
+                    ${escapeHtml(sz)}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="card-footer">
+            ${product.price !== null
+              ? `<div class="card-price">${formatPrice(product.price)}</div>`
+              : `<div class="card-price-request">${escapeHtml(t('priceOnRequest'))}</div>`
+            }
+            <div class="card-cta-slot">
+              ${buildCardCtaMarkup(product, cartItem)}
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Загрузка студийного фото с элегантным фолбэком
+      const stage = card.querySelector('.card-gallery-stage');
+      const img = document.createElement('img');
+      img.className = 'card-main-img';
+      img.src = activeImg.src;
+      img.alt = loc(product.name);
+      img.loading = 'lazy';
+      attachImageFallback(img, product, activeImg, currentSlide + 1, false);
+      stage.insertBefore(img, stage.firstChild);
+
+      if (count > 1) {
+        bindTouchSwipe(
+          stage,
+          () => changeCardSlide(product.id, state.lang === 'he' ? -1 : 1),
+          () => changeCardSlide(product.id, state.lang === 'he' ? 1 : -1)
+        );
+      }
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalogGrid');
+      const items = getFilteredProducts();
+
+      renderCategoryPills();
+      updateFilterBanner(items.length);
+
+      grid.innerHTML = '';
+
+      if (!items.length) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </div>
+            <h3>${escapeHtml(state.onlyFavorites ? t('emptyFavTitle') : t('emptySearchTitle'))}</h3>
+            <p>${escapeHtml(state.onlyFavorites ? t('emptyFavDesc') : t('emptySearchDesc'))}</p>
+            <button type="button" class="btn-primary" id="emptyResetBtn">${escapeHtml(t('resetFilters'))}</button>
+          </div>
+        `;
+        document.getElementById('emptyResetBtn').addEventListener('click', resetAllFilters);
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      items.forEach(product => {
+        const card = document.createElement('article');
+        card.className = 'product-card';
+        card.dataset.productId = product.id;
+        populateProductCard(card, product);
+        frag.appendChild(card);
+      });
+      grid.appendChild(frag);
+    }
+
+    function refreshSingleCard(productId) {
+      const card = document.querySelector(`.product-card[data-product-id="${productId}"]`);
+      const product = getProductById(productId);
+      if (card && product) populateProductCard(card, product);
+    }
+
+    function refreshCardCtaOnly(productId) {
+      const card = document.querySelector(`.product-card[data-product-id="${productId}"]`);
+      const product = getProductById(productId);
+      if (!card || !product) return;
+      const slot = card.querySelector('.card-cta-slot');
+      if (!slot) return;
+      const sel = getCurrentSelection(product);
+      slot.innerHTML = buildCardCtaMarkup(product, getCartItemByKey(sel.key));
+    }
+
+    function changeCardSlide(productId, delta) {
+      const product = getProductById(productId);
+      if (!product) return;
+      const { gallery } = getProductGallery(product);
+      if (gallery.length <= 1) return;
+      const cur = state.activeSlides[productId] || 0;
+      state.activeSlides[productId] = (cur + delta + gallery.length) % gallery.length;
+      refreshSingleCard(productId);
+    }
+
+    function bindTouchSwipe(element, onSwipeLeft, onSwipeRight) {
+      let startX = 0, startY = 0;
+      element.addEventListener('touchstart', e => {
+        if (e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+
+      element.addEventListener('touchend', e => {
+        if (!e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          element.dataset.justSwiped = '1';
+          setTimeout(() => { delete element.dataset.justSwiped; }, 250);
+          if (dx < 0) onSwipeLeft();
+          else onSwipeRight();
+        }
+      }, { passive: true });
+    }
+
+    /* ==========================================================================
+       8. LIGHTBOX ПОЛНОЭКРАННОГО ПРОСМОТРА
+       ========================================================================== */
+    function openLightbox(productId) {
+      const product = getProductById(productId);
+      if (!product) return;
+      state.lightbox.isOpen = true;
+      state.lightbox.productId = productId;
+      state.lightbox.slideIndex = state.activeSlides[productId] || 0;
+      renderLightboxContent();
+      document.getElementById('lightboxOverlay').classList.add('is-open');
+      document.body.classList.add('modal-open');
+    }
+
+    function closeLightbox() {
+      state.lightbox.isOpen = false;
+      document.getElementById('lightboxOverlay').classList.remove('is-open');
+      if (!document.getElementById('cartBackdrop').classList.contains('is-open')) {
+        document.body.classList.remove('modal-open');
+      }
+    }
+
+    function renderLightboxContent() {
+      const product = getProductById(state.lightbox.productId);
+      if (!product) return;
+
+      const { gallery } = getProductGallery(product);
+      const count = gallery.length;
+      if (!count) return;
+
+      const idx = ((state.lightbox.slideIndex % count) + count) % count;
+      state.lightbox.slideIndex = idx;
+      const imgObj = gallery[idx];
+
+      document.getElementById('lightboxTitle').textContent = loc(product.name);
+      const capParts = [];
+      if (imgObj.caption) capParts.push(loc(imgObj.caption));
+      capParts.push(`${idx + 1} ${t('slideOf')} ${count}`);
+      document.getElementById('lightboxCaption').textContent = capParts.join(' · ');
+
+      const stage = document.getElementById('lightboxStage');
+      stage.innerHTML = count > 1 ? `
+        <button type="button" class="gallery-arrow gallery-arrow-prev" id="lbPrevBtn" aria-label="${escapeHtml(t('ariaPrev'))}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button type="button" class="gallery-arrow gallery-arrow-next" id="lbNextBtn" aria-label="${escapeHtml(t('ariaNext'))}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+        <span class="slide-counter">${idx + 1} / ${count}</span>
+      ` : '';
+
+      const img = document.createElement('img');
+      img.className = 'lightbox-img';
+      img.src = imgObj.src;
+      img.alt = loc(product.name);
+      attachImageFallback(img, product, imgObj, idx + 1, false);
+      stage.insertBefore(img, stage.firstChild);
+
+      const prevBtn = document.getElementById('lbPrevBtn');
+      const nextBtn = document.getElementById('lbNextBtn');
+      if (prevBtn) prevBtn.addEventListener('click', () => stepLightbox(-1));
+      if (nextBtn) nextBtn.addEventListener('click', () => stepLightbox(1));
+      if (count > 1) {
+        bindTouchSwipe(
+          stage,
+          () => stepLightbox(state.lang === 'he' ? -1 : 1),
+          () => stepLightbox(state.lang === 'he' ? 1 : -1)
+        );
+      }
+
+      const thumbs = document.getElementById('lightboxThumbs');
+      thumbs.innerHTML = '';
+      if (count > 1) {
+        gallery.forEach((item, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `thumb-btn ${i === idx ? 'is-active' : ''}`;
+          btn.addEventListener('click', () => {
+            state.lightbox.slideIndex = i;
+            state.activeSlides[product.id] = i;
+            renderLightboxContent();
+            refreshSingleCard(product.id);
+          });
+
+          const tImg = document.createElement('img');
+          tImg.className = 'thumb-img';
+          tImg.src = item.src;
+          tImg.alt = `${loc(product.name)} ${i + 1}`;
+          attachImageFallback(tImg, product, item, i + 1, true);
+          btn.appendChild(tImg);
+          thumbs.appendChild(btn);
+        });
+      }
+    }
+
+    function stepLightbox(delta) {
+      const product = getProductById(state.lightbox.productId);
+      if (!product) return;
+      const { gallery } = getProductGallery(product);
+      if (gallery.length <= 1) return;
+      state.lightbox.slideIndex = (state.lightbox.slideIndex + delta + gallery.length) % gallery.length;
+      state.activeSlides[product.id] = state.lightbox.slideIndex;
+      renderLightboxContent();
+      refreshSingleCard(product.id);
+    }
+
+    /* ==========================================================================
+       9. КОРЗИНА И ОФОРМЛЕНИЕ ЗАКАЗА В WHATSAPP (+972523116211)
+       ========================================================================== */
+    function addToCart(productId) {
+      const product = getProductById(productId);
+      if (!product || product.price === null) return;
+
+      const sel = getCurrentSelection(product);
+      const existing = getCartItemByKey(sel.key);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({
+          key: sel.key,
+          productId: product.id,
+          vIdx: sel.vIdx,
+          sIdx: sel.sIdx,
+          qty: 1
+        });
+      }
+
+      saveCart();
+      updateHeaderBadges();
+      refreshCardCtaOnly(product.id);
+      if (document.getElementById('cartBackdrop').classList.contains('is-open')) renderCartDrawer();
+      showToast(t('toastAdded'));
+    }
+
+    function changeCartQty(key, delta) {
+      const idx = state.cart.findIndex(item => item.key === key);
+      if (idx === -1) return;
+      const productId = state.cart[idx].productId;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+
+      saveCart();
+      updateHeaderBadges();
+      refreshCardCtaOnly(productId);
+      if (document.getElementById('cartBackdrop').classList.contains('is-open')) renderCartDrawer();
+    }
+
+    function removeCartItem(key) {
+      const idx = state.cart.findIndex(item => item.key === key);
+      if (idx === -1) return;
+      const productId = state.cart[idx].productId;
+      state.cart.splice(idx, 1);
+      saveCart();
+      updateHeaderBadges();
+      refreshCardCtaOnly(productId);
+      renderCartDrawer();
+    }
+
+    function clearCart() {
+      const ids = [...new Set(state.cart.map(i => i.productId))];
+      state.cart = [];
+      saveCart();
+      updateHeaderBadges();
+      ids.forEach(refreshCardCtaOnly);
+      renderCartDrawer();
+      showToast(t('toastCartCleared'));
+    }
+
+    function openCartDrawer() {
+      renderCartDrawer();
+      document.getElementById('cartBackdrop').classList.add('is-open');
+      document.body.classList.add('modal-open');
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cartBackdrop').classList.remove('is-open');
+      if (!state.lightbox.isOpen) document.body.classList.remove('modal-open');
+    }
+
+    function getCartSubtotal() {
+      return state.cart.reduce((sum, item) => {
+        const p = getProductById(item.productId);
+        return sum + (p && p.price !== null ? p.price * item.qty : 0);
+      }, 0);
+    }
+
+    function getCartItemLocalizedMeta(product, item) {
+      const parts = [];
+      if (product.variants && item.vIdx >= 0 && product.variants[item.vIdx]) {
+        parts.push(loc(product.variants[item.vIdx].label));
+      }
+      if (product.sizes && item.sIdx >= 0 && product.sizes[item.sIdx]) {
+        parts.push(`${t('sizeLabel')}: ${product.sizes[item.sIdx]}`);
+      }
+      return parts.join(' · ');
+    }
+
+    function renderCartDrawer() {
+      const body = document.getElementById('cartDrawerBody');
+      const footer = document.getElementById('cartDrawerFooter');
+
+      if (!state.cart.length) {
+        body.innerHTML = `
+          <div class="cart-empty">
+            <div class="cart-empty-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+              </svg>
+            </div>
+            <h4>${escapeHtml(t('cartEmptyTitle'))}</h4>
+            <p>${escapeHtml(t('cartEmptyDesc'))}</p>
+          </div>
+        `;
+        footer.innerHTML = '';
+        footer.style.display = 'none';
+        return;
+      }
+
+      footer.style.display = 'block';
+      body.innerHTML = '';
+
+      state.cart.forEach(item => {
+        const product = getProductById(item.productId);
+        if (!product || product.price === null) return;
+
+        const { gallery, variantSlideIndices } = getProductGallery(product);
+        const slideIdx = item.vIdx >= 0 && variantSlideIndices[item.vIdx] !== undefined
+          ? variantSlideIndices[item.vIdx]
+          : 0;
+        const imgObj = gallery[slideIdx] || gallery[0] || { src: '' };
+        const metaText = getCartItemLocalizedMeta(product, item);
+
+        const row = document.createElement('div');
+        row.className = 'cart-item';
+        row.innerHTML = `
+          <div class="cart-item-thumb"></div>
+          <div class="cart-item-info">
+            <div class="cart-item-top">
+              <h4 class="cart-item-name">${escapeHtml(loc(product.name))}</h4>
+              <button type="button" class="cart-remove-btn" data-cart-remove="${escapeHtml(item.key)}" aria-label="${escapeHtml(t('ariaRemove'))}">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                </svg>
+              </button>
+            </div>
+            ${metaText ? `<div class="cart-item-meta">${escapeHtml(metaText)}</div>` : ''}
+            <div class="cart-item-bottom">
+              <div class="cart-qty-mini">
+                <button type="button" data-cart-dec="${escapeHtml(item.key)}" aria-label="${escapeHtml(t('ariaDec'))}">−</button>
+                <span>${item.qty}</span>
+                <button type="button" data-cart-inc="${escapeHtml(item.key)}" aria-label="${escapeHtml(t('ariaInc'))}">+</button>
+              </div>
+              <div class="cart-item-price">${formatPrice(product.price * item.qty)}</div>
+            </div>
+          </div>
+        `;
+
+        const thumbBox = row.querySelector('.cart-item-thumb');
+        const imgEl = document.createElement('img');
+        imgEl.src = imgObj.src;
+        imgEl.alt = loc(product.name);
+        attachImageFallback(imgEl, product, imgObj, 1, true);
+        thumbBox.appendChild(imgEl);
+
+        body.appendChild(row);
+      });
+
+      const checkout = document.createElement('div');
+      checkout.className = 'checkout-section';
+      checkout.innerHTML = `
+        <div class="delivery-note-box">${escapeHtml(t('deliveryNote'))}</div>
+        <h3 class="checkout-heading">${escapeHtml(t('orderDetailsTitle'))}</h3>
+
+        <div class="form-field">
+          <label for="orderName">${escapeHtml(t('nameLabel'))}</label>
+          <input id="orderName" type="text" placeholder="${escapeHtml(t('namePlaceholder'))}" value="${escapeHtml(state.customer.name)}" autocomplete="name" />
+        </div>
+
+        <div class="form-field">
+          <label for="orderComment">${escapeHtml(t('commentLabel'))}</label>
+          <textarea id="orderComment" placeholder="${escapeHtml(t('commentPlaceholder'))}">${escapeHtml(state.customer.comment)}</textarea>
+        </div>
+      `;
+      body.appendChild(checkout);
+
+      ['orderName', 'orderComment'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', () => {
+          state.customer.name = document.getElementById('orderName').value;
+          state.customer.comment = document.getElementById('orderComment').value;
+          saveCustomer();
+        });
+      });
+
+      footer.innerHTML = `
+        <div class="subtotal-row">
+          <span class="subtotal-label">${escapeHtml(t('totalLabel'))}</span>
+          <span class="subtotal-value">${formatPrice(getCartSubtotal())}</span>
+        </div>
+        <button id="whatsappOrderBtn" type="button" class="whatsapp-submit-btn">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.03 2C6.51 2 2.04 6.46 2.04 11.96c0 1.76.46 3.48 1.33 4.99L2 22l5.2-1.36a9.94 9.94 0 0 0 4.83 1.24h.01c5.51 0 9.98-4.46 9.98-9.96A9.97 9.97 0 0 0 12.03 2zm5.82 14.12c-.25.7-1.43 1.34-1.99 1.42-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.37-5.16-4.57-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .41.01.59.01.19.01.44-.07.69.53.25.61.86 2.11.94 2.26.08.15.13.33.03.53-.1.2-.15.33-.3.51-.15.18-.32.4-.46.54-.15.15-.31.32-.13.62.18.3.79 1.3 1.7 2.11 1.17 1.04 2.16 1.37 2.46 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.41-.25.69-.15.28.1 1.77.84 2.07.99.3.15.51.23.58.35.08.13.08.73-.17 1.43z"/>
+          </svg>
+          <span>${escapeHtml(t('checkoutWhatsApp'))}</span>
+        </button>
+        <button id="clearCartBtn" type="button" class="clear-cart-link">${escapeHtml(t('clearCart'))}</button>
+      `;
+
+      document.getElementById('whatsappOrderBtn').addEventListener('click', submitWhatsAppOrder);
+      document.getElementById('clearCartBtn').addEventListener('click', clearCart);
+    }
+
+    function submitWhatsAppOrder() {
+      if (!state.cart.length) return;
+
+      const name = (state.customer.name || '').trim();
+      const comment = (state.customer.comment || '').trim();
+
+      const lines = [t('waOrderHeader'), ''];
+
+      state.cart.forEach((item, index) => {
+        const p = getProductById(item.productId);
+        if (!p || p.price === null) return;
+        const meta = getCartItemLocalizedMeta(p, item);
+        const metaStr = meta ? ` (${meta})` : '';
+        lines.push(`${index + 1}. ${loc(p.name)}${metaStr} — ${item.qty} ${t('waQtyUnit')} × ${formatPrice(p.price)} = ${formatPrice(p.price * item.qty)}`);
+      });
+
+      lines.push('');
+      lines.push(`${t('waTotal')}: ${formatPrice(getCartSubtotal())}`);
+
+      if (name || comment) lines.push('');
+      if (name) lines.push(`${t('waName')}: ${name}`);
+      if (comment) lines.push(`${t('waComment')}: ${comment}`);
+
+      const cleanPhone = String(STORE_CONFIG.whatsappPhone || '').replace(/\D/g, '');
+      window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
+      showToast(t('toastOpeningWa'));
+    }
+
+    /* ==========================================================================
+       10. СОБЫТИЯ И ИНИЦИАЛИЗАЦИЯ
+       ========================================================================== */
+    function setCategory(categoryId) {
+      state.onlyFavorites = false;
+      state.activeCategory = categoryId;
+      updateHeaderBadges();
+      renderCatalog();
+    }
+
+    function setSearchQuery(value) {
+      state.searchQuery = value;
+      const dIn = document.getElementById('desktopSearchInput');
+      const mIn = document.getElementById('mobileSearchInput');
+      if (dIn && dIn.value !== value) dIn.value = value;
+      if (mIn && mIn.value !== value) mIn.value = value;
+
+      const hasVal = value.trim().length > 0;
+      document.getElementById('desktopSearchClear').classList.toggle('is-visible', hasVal);
+      document.getElementById('mobileSearchClear').classList.toggle('is-visible', hasVal);
+      renderCatalog();
+    }
+
+    function resetAllFilters() {
+      state.activeCategory = 'all';
+      state.onlyFavorites = false;
+      state.sortBy = 'default';
+      document.getElementById('sortSelect').value = 'default';
+      setSearchQuery('');
+      updateHeaderBadges();
+    }
+
+    function toggleFavorite(productId) {
+      const idx = state.favorites.indexOf(productId);
+      if (idx === -1) {
+        state.favorites.push(productId);
+        showToast(t('toastFavAdded'));
+      } else {
+        state.favorites.splice(idx, 1);
+        showToast(t('toastFavRemoved'));
+      }
+      saveFavorites();
+      updateHeaderBadges();
+      if (state.onlyFavorites) renderCatalog();
+      else refreshSingleCard(productId);
+    }
+
+    function bindGlobalEvents() {
+      // Переключатель языков
+      document.getElementById('langSwitcher').addEventListener('click', e => {
+        const btn = e.target.closest('[data-lang]');
+        if (btn) setLanguage(btn.dataset.lang);
+      });
+
+      // Сброс по клику на логотип
+      document.getElementById('brandResetBtn').addEventListener('click', () => {
+        resetAllFilters();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Категории
+      document.getElementById('categoryPills').addEventListener('click', e => {
+        const btn = e.target.closest('[data-category]');
+        if (btn) setCategory(btn.dataset.category);
+      });
+
+      // Поиск
+      document.getElementById('desktopSearchInput').addEventListener('input', e => setSearchQuery(e.target.value));
+      document.getElementById('mobileSearchInput').addEventListener('input', e => setSearchQuery(e.target.value));
+      document.getElementById('desktopSearchClear').addEventListener('click', () => setSearchQuery(''));
+      document.getElementById('mobileSearchClear').addEventListener('click', () => setSearchQuery(''));
+
+      const mobToggle = document.getElementById('mobileSearchToggle');
+      const mobBar = document.getElementById('mobileSearchBar');
+      mobToggle.addEventListener('click', () => {
+        const isOpen = mobBar.classList.toggle('is-open');
+        mobToggle.setAttribute('aria-expanded', String(isOpen));
+        mobToggle.classList.toggle('is-active', isOpen);
+        if (isOpen) document.getElementById('mobileSearchInput').focus();
+      });
+
+      // Избранное и сброс
+      document.getElementById('favFilterBtn').addEventListener('click', () => {
+        state.onlyFavorites = !state.onlyFavorites;
+        updateHeaderBadges();
+        renderCatalog();
+      });
+
+      document.getElementById('resetFilterBtn').addEventListener('click', resetAllFilters);
+
+      // Сортировка
+      document.getElementById('sortSelect').addEventListener('change', e => {
+        state.sortBy = e.target.value;
+        renderCatalog();
+      });
+
+      // Делегирование всех кликов по карточкам
+      document.getElementById('catalogGrid').addEventListener('click', e => {
+        const card = e.target.closest('.product-card');
+        if (!card) return;
+        const productId = card.dataset.productId;
+        const product = getProductById(productId);
+        if (!product) return;
+
+        const actionEl = e.target.closest('[data-action]');
+        if (!actionEl) return;
+        const action = actionEl.dataset.action;
+
+        if (action === 'toggle-fav') {
+          e.stopPropagation();
+          toggleFavorite(productId);
+          return;
+        }
+        if (action === 'prev-slide') {
+          e.stopPropagation();
+          changeCardSlide(productId, -1);
+          return;
+        }
+        if (action === 'next-slide') {
+          e.stopPropagation();
+          changeCardSlide(productId, 1);
+          return;
+        }
+        if (action === 'select-variant') {
+          e.stopPropagation();
+          const vIdx = Number(actionEl.dataset.variantIndex);
+          if (!Number.isNaN(vIdx) && product.variants && product.variants[vIdx]) {
+            state.selectedVariants[productId] = vIdx;
+            const { variantSlideIndices } = getProductGallery(product);
+            if (typeof variantSlideIndices[vIdx] === 'number') {
+              state.activeSlides[productId] = variantSlideIndices[vIdx];
+            }
+            refreshSingleCard(productId);
+          }
+          return;
+        }
+        if (action === 'select-size') {
+          e.stopPropagation();
+          const sIdx = Number(actionEl.dataset.sizeIndex);
+          if (!Number.isNaN(sIdx)) {
+            state.selectedSizes[productId] = sIdx;
+            refreshSingleCard(productId);
+          }
+          return;
+        }
+        if (action === 'add-cart') {
+          e.stopPropagation();
+          addToCart(productId);
+          return;
+        }
+        if (action === 'inc-cart') {
+          e.stopPropagation();
+          changeCartQty(getCurrentSelection(product).key, 1);
+          return;
+        }
+        if (action === 'dec-cart') {
+          e.stopPropagation();
+          changeCartQty(getCurrentSelection(product).key, -1);
+          return;
+        }
+        if (action === 'wa-inquiry') {
+          e.stopPropagation();
+          openWhatsAppInquiry(product);
+          return;
+        }
+        if (action === 'open-lightbox') {
+          if (actionEl.dataset.justSwiped === '1') return;
+          openLightbox(productId);
+        }
+      });
+
+      // Корзина
+      document.getElementById('openCartBtn').addEventListener('click', openCartDrawer);
+      document.getElementById('closeCartBtn').addEventListener('click', closeCartDrawer);
+      document.getElementById('cartBackdrop').addEventListener('click', e => {
+        if (e.target.id === 'cartBackdrop') closeCartDrawer();
+      });
+      document.getElementById('cartDrawerBody').addEventListener('click', e => {
+        const inc = e.target.closest('[data-cart-inc]');
+        if (inc) return changeCartQty(inc.dataset.cartInc, 1);
+        const dec = e.target.closest('[data-cart-dec]');
+        if (dec) return changeCartQty(dec.dataset.cartDec, -1);
+        const rem = e.target.closest('[data-cart-remove]');
+        if (rem) return removeCartItem(rem.dataset.cartRemove);
+      });
+
+      // Lightbox
+      document.getElementById('lightboxCloseBtn').addEventListener('click', closeLightbox);
+      document.getElementById('lightboxOverlay').addEventListener('click', e => {
+        if (e.target.id === 'lightboxOverlay') closeLightbox();
+      });
+
+      // Клавиатурная навигация (учитывает RTL при листании стрелками)
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          if (state.lightbox.isOpen) closeLightbox();
+          else if (document.getElementById('cartBackdrop').classList.contains('is-open')) closeCartDrawer();
+        } else if (state.lightbox.isOpen && e.key === 'ArrowRight') {
+          stepLightbox(state.lang === 'he' ? -1 : 1);
+        } else if (state.lightbox.isOpen && e.key === 'ArrowLeft') {
+          stepLightbox(state.lang === 'he' ? 1 : -1);
+        }
+      });
+    }
+
+    function initStore() {
+      loadPersistedState();
+      bindGlobalEvents();
+      applyLanguageUI();
+    }
+
+    initStore();
+  </script>
+</body>
+</html>
